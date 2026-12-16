@@ -1,0 +1,60 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #111;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+[hidden] { display: none !important; }
+
+.top, .section, .foot {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand { font-weight: 600; }
+
+.lang button {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: .5rem;
+  cursor: pointer;
+  color: #555;
+}
+.lang button[aria-pressed="true"] { color: #111; font-weight: 700; text-decoration: underline; }
+
+.section { padding-top: 2.5rem; padding-bottom: 2.5rem; border-top: 1px solid #ddd; }
+#hero { border-top: 0; }
+
+h1 { font-size: 2.25rem; line-height: 1.15; margin: 0 0 .5rem; }
+h2 { font-size: 1.5rem; margin: 0 0 1.5rem; }
+h3 { font-size: 1.25rem; margin: 0 0 .75rem; }
+h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: #555; margin: 1rem 0 .25rem; }
+p { margin: 0 0 1rem; }
+.role { color: #555; }
+.intro { font-size: 1.25rem; }
+
+.case { margin-bottom: 2.5rem; }
+.case:last-child { margin-bottom: 0; }
+
+a { color: inherit; }
+.cta { font-weight: 600; }
+:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+
+.foot { color: #555; font-size: .875rem; }
+
+@media (min-width: 40rem) {
+  h1 { font-size: 3rem; }
+  .top, .section, .foot { padding-left: 1.5rem; padding-right: 1.5rem; }
+}
