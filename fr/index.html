@@ -9,15 +9,24 @@
   <link rel="alternate" hreflang="fr" href="https://[DOMAIN]/fr/">
   <link rel="alternate" hreflang="x-default" href="https://[DOMAIN]/">
   <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../site.js" defer></script>
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
   <header class="top">
-    <span class="brand">[NAME]</span>
-    <div class="lang" role="group" aria-label="Language / Langue">
-      <a href="/" hreflang="en">EN</a>
-      <span aria-hidden="true">|</span>
-      <a href="/fr/" hreflang="fr" aria-current="page">FR</a>
+    <div class="top-inner">
+      <a class="brand" href="#hero">Clément Geyer</a>
+      <nav class="top-nav" aria-label="Principale">
+        <a class="nav-section" href="#work">Projets</a>
+        <a class="nav-section" href="#how-i-work">Méthode</a>
+        <a class="nav-section" href="#about">À propos</a>
+        <span class="lang" role="group" aria-label="Language / Langue">
+        <a href="/" hreflang="en" lang="en" data-lang-switch>EN</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="true">FR</span>
+        </span>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
   </header>
 
