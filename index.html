@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[NAME] – [ROLE]</title>
+  <meta name="description" content="[ONE-LINE INTRO]">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <span class="brand">[NAME]</span>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <span aria-hidden="true">|</span>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="section">
+      <h1>[NAME]</h1>
+      <p class="role"><span data-lang-text="en">[ROLE]</span><span data-lang-text="fr" hidden>[RÔLE]</span></p>
+      <p class="intro"><span data-lang-text="en">[ONE-LINE INTRO]</span><span data-lang-text="fr" hidden>[PHRASE D'INTRODUCTION]</span></p>
+    </section>
+
+    <section id="work" class="section" aria-labelledby="work-title">
+      <h2 id="work-title"><span data-lang-text="en">Selected work</span><span data-lang-text="fr" hidden>Projets choisis</span></h2>
+
+      <article class="case">
+        <h3>[PROJECT 1]</h3>
+        <h4><span data-lang-text="en">The problem</span><span data-lang-text="fr" hidden>Le problème</span></h4>
+        <p><span data-lang-text="en">[PROBLEM]</span><span data-lang-text="fr" hidden>[PROBLÈME]</span></p>
+        <h4><span data-lang-text="en">What I built</span><span data-lang-text="fr" hidden>Ce que j'ai construit</span></h4>
+        <p><span data-lang-text="en">[WHAT WAS BUILT]</span><span data-lang-text="fr" hidden>[CE QUI A ÉTÉ CONSTRUIT]</span></p>
+        <h4><span data-lang-text="en">The result</span><span data-lang-text="fr" hidden>Le résultat</span></h4>
+        <p><span data-lang-text="en">[RESULT]</span><span data-lang-text="fr" hidden>[RÉSULTAT]</span></p>
+      </article>
+
+      <article class="case">
+        <h3>[PROJECT 2]</h3>
+        <h4><span data-lang-text="en">The problem</span><span data-lang-text="fr" hidden>Le problème</span></h4>
+        <p><span data-lang-text="en">[PROBLEM]</span><span data-lang-text="fr" hidden>[PROBLÈME]</span></p>
+        <h4><span data-lang-text="en">What I built</span><span data-lang-text="fr" hidden>Ce que j'ai construit</span></h4>
+        <p><span data-lang-text="en">[WHAT WAS BUILT]</span><span data-lang-text="fr" hidden>[CE QUI A ÉTÉ CONSTRUIT]</span></p>
+        <h4><span data-lang-text="en">The result</span><span data-lang-text="fr" hidden>Le résultat</span></h4>
+        <p><span data-lang-text="en">[RESULT]</span><span data-lang-text="fr" hidden>[RÉSULTAT]</span></p>
+      </article>
+
+      <article class="case">
+        <h3>[PROJECT 3]</h3>
+        <h4><span data-lang-text="en">The problem</span><span data-lang-text="fr" hidden>Le problème</span></h4>
+        <p><span data-lang-text="en">[PROBLEM]</span><span data-lang-text="fr" hidden>[PROBLÈME]</span></p>
+        <h4><span data-lang-text="en">What I built</span><span data-lang-text="fr" hidden>Ce que j'ai construit</span></h4>
+        <p><span data-lang-text="en">[WHAT WAS BUILT]</span><span data-lang-text="fr" hidden>[CE QUI A ÉTÉ CONSTRUIT]</span></p>
+        <h4><span data-lang-text="en">The result</span><span data-lang-text="fr" hidden>Le résultat</span></h4>
+        <p><span data-lang-text="en">[RESULT]</span><span data-lang-text="fr" hidden>[RÉSULTAT]</span></p>
+      </article>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-title">
+      <h2 id="about-title"><span data-lang-text="en">About</span><span data-lang-text="fr" hidden>À propos</span></h2>
+      <p>[PHOTO]</p>
+      <p><span data-lang-text="en">[BIO]</span><span data-lang-text="fr" hidden>[BIO]</span></p>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <h2 id="contact-title"><span data-lang-text="en">Contact</span><span data-lang-text="fr" hidden>Contact</span></h2>
+      <p><span data-lang-text="en">Have a project in mind? Let's talk.</span><span data-lang-text="fr" hidden>Un projet en tête ? Parlons-en.</span></p>
+      <p><a class="cta" href="mailto:[EMAIL]">[EMAIL]</a></p>
+      <p><a href="[LINK]">[LINKEDIN]</a> · <a href="[LINK]">[GITHUB]</a></p>
+    </section>
+  </main>
+
+  <footer class="foot">© [NAME]</footer>
+</body>
+</html>
