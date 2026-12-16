@@ -12,3 +12,4 @@ Left open. Suggested: plain HTML/CSS (with a little vanilla JS if needed) or a m
 - Clear one-page structure that converts visitors into client inquiries
 - Copy in English and French
 - Mobile-first, fast loading
+Workflow verified: issues are picked up and turned into pull requests automatically.
