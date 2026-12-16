@@ -147,17 +147,17 @@ a:hover { color: var(--color-accent-hover); }
 }
 .brand { font-weight: var(--weight-semibold); }
 
-.lang button {
+.lang a {
   font: inherit;
   font-size: var(--text-sm);
-  background: none;
-  border: 0;
   border-radius: var(--radius);
   padding: var(--space-2);
-  cursor: pointer;
+  text-decoration: none;
   color: var(--color-muted);
 }
-.lang button[aria-pressed="true"] { color: var(--color-ink); font-weight: var(--weight-semibold); text-decoration: underline; }
+.lang a:hover { color: var(--color-muted); }
+.lang a[aria-current="page"],
+.lang a[aria-current="page"]:hover { color: var(--color-ink); font-weight: var(--weight-semibold); text-decoration: underline; }
 
 .section {
   padding-top: var(--space-7);
