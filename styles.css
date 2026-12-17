@@ -248,6 +248,7 @@ main section[id] { scroll-margin-top: var(--header-h); }
 .case-body blockquote { margin: var(--space-4) 0; padding-left: var(--space-4); border-left: 1px solid var(--color-rule); max-width: var(--measure); }
 .case-stack { margin-top: var(--space-4); font-size: var(--text-xs); color: var(--color-muted); }
 .case-visit { margin-top: var(--space-4); }
+.case-more { margin-top: var(--space-7); max-width: var(--measure); color: var(--color-muted); }
 
 .cta {
   display: inline-block;
@@ -308,6 +309,7 @@ main section[id] { scroll-margin-top: var(--header-h); }
     box-shadow: none;
   }
   .case-lead figcaption { max-width: 70%; }
+  .case-text .case-head, .case-text .case-body { grid-column: 1 / 9; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
