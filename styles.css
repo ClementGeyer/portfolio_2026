@@ -250,6 +250,28 @@ main section[id] { scroll-margin-top: var(--header-h); }
 .case-visit { margin-top: var(--space-4); }
 .case-more { margin-top: var(--space-7); max-width: var(--measure); color: var(--color-muted); }
 
+.work-cta { margin-top: var(--space-7); }
+.work-cta-line { margin: 0 0 var(--space-3); font-family: var(--font-display); font-weight: var(--weight-semibold); font-size: var(--text-h3); line-height: var(--leading-heading); }
+.work-cta .cta { min-height: 44px; }
+
+/* Contact band: full-bleed background, container inside, single left-aligned column */
+.band { background: var(--color-band); }
+.band-inner { max-width: var(--container); margin: 0 auto; padding: var(--space-8) var(--gutter); }
+.band h2 { margin-bottom: var(--space-5); }
+.contact-mail { margin: 0 0 var(--space-4); max-width: none; font-size: var(--text-h3); line-height: var(--leading-heading); }
+.contact-mail a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+.contact-mail a:hover { color: var(--color-accent-hover); }
+.contact-reply { margin: 0 0 var(--space-2); }
+.contact-where { margin: 0; color: var(--color-muted); font-size: var(--text-sm); }
+
 .cta {
   display: inline-block;
   padding: var(--space-3) var(--space-5);
@@ -299,7 +321,7 @@ main section[id] { scroll-margin-top: var(--header-h); }
 .foot-copy { margin-left: auto; }
 
 @media (min-width: 48rem) {
-  .section, .foot, .top-inner { padding-left: 2.5rem; padding-right: 2.5rem; }
+  .section, .foot, .top-inner, .band-inner { padding-left: 2.5rem; padding-right: 2.5rem; }
   .top-nav { margin-right: calc(var(--space-3) * -1); }
   .nav-section { display: inline-flex !important; }
 }
@@ -345,6 +367,10 @@ main section[id] { scroll-margin-top: var(--header-h); }
   }
   .case-lead figcaption { max-width: 70%; }
   .case-text .case-head, .case-text .case-body { grid-column: 1 / 9; }
+
+  .work-cta { grid-column: 1 / 9 !important; }
+  .band-inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-5); padding-top: var(--space-9); padding-bottom: var(--space-9); }
+  .band-inner > * { grid-column: 1 / 9; }
 
   /* How I work: steps in cols 4-6, 7-9, 10-12 */
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-5); }
