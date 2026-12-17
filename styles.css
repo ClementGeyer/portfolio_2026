@@ -314,7 +314,7 @@ main section[id] { scroll-margin-top: var(--header-h); }
 }
 .foot p, .foot ul { margin: 0; max-width: none; }
 .foot-links { list-style: none; padding: 0; display: flex; gap: var(--space-5); }
-.foot a, .foot [aria-current] { display: inline-flex; align-items: center; min-height: 44px; }
+.foot a, .foot [aria-current] { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
 .foot [aria-current] { color: var(--color-ink); font-weight: var(--weight-semibold); text-decoration: underline; text-underline-offset: 0.2em; }
 .foot .lang [aria-hidden] { color: var(--color-muted); }
 .foot .lang { gap: var(--space-2); }
