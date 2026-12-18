@@ -1,0 +1,52 @@
+/* Design tokens, ported from the legacy styles.css. --font-display / --font-body are
+   composed from the next/font/local variables defined in src/app/fonts.ts. */
+:root {
+  /* Color: warm paper, ink, one terracotta accent */
+  --color-bg: #F4EFE6;
+  --color-surface: #FBF8F2;
+  --color-band: #EAE2D3;
+  --color-ink: #211E1A;
+  --color-muted: #5B554C;
+  --color-accent: #9C3D1E;
+  --color-accent-hover: #7E3016;
+  --color-on-accent: #FBF8F2;
+  --color-rule: #D8D0C2;
+  --color-control-border: #857A68;
+  --color-status: #2F7D4F;
+
+  /* Type */
+  --font-display: var(--font-newsreader-latin), var(--font-newsreader-latin-ext), "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-body: var(--font-source-latin), var(--font-source-latin-ext), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+  --text-h2: clamp(1.875rem, 1.5rem + 1.4vw, 2.5rem);
+  --text-h1: clamp(2.375rem, 1.6rem + 3.2vw, 4.25rem);
+
+  --leading-tight: 1.08;
+  --leading-heading: 1.2;
+  --leading-body: 1.6;
+
+  /* Spacing: 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  /* Layout */
+  --measure: 64ch;
+  --container: 76rem;
+  --gutter: 1.25rem;
+  --radius: 2px;
+  --header-h: 3.5rem;
+}
