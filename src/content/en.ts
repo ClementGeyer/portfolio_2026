@@ -107,6 +107,7 @@ export const en: SiteContent = {
         resultHeading: "Pages",
         result: "Home, configurator, test-ride booking.",
         stack: ["Next.js", "React", "TypeScript"],
+        image: { src: "/projects/velo-noir.webp", alt: "Velo Noir home page: dark header, headline and an illustrated electric bike with colour swatches" },
         links: { github: "https://github.com/ClementGeyer/velo-noir" },
       },
       {
@@ -119,6 +120,7 @@ export const en: SiteContent = {
         resultHeading: "Pages",
         result: "Home, scent configurator, workshop booking.",
         stack: ["Next.js", "React", "TypeScript"],
+        image: { src: "/projects/maison-verre.webp", alt: "Maison Verre home page: warm editorial layout with a headline and an illustrated perfume bottle" },
         links: { github: "https://github.com/ClementGeyer/maison-verre-studio" },
       },
       {
@@ -131,6 +133,7 @@ export const en: SiteContent = {
         resultHeading: "Pages",
         result: "Home, portal demo, pricing.",
         stack: ["Next.js", "React", "TypeScript"],
+        image: { src: "/projects/northbeam.webp", alt: "Northbeam home page: light layout with a headline and a preview of the client portal timeline" },
         links: { github: "https://github.com/ClementGeyer/northbeam-portal" },
       },
     ],

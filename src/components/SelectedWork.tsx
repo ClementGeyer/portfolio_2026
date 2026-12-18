@@ -10,7 +10,7 @@ function CaseCard({ k, w, concept = false }: { k: CaseStudy; w: Work; concept?: 
       {k.image && (
         <figure className="case-media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={k.image.src} alt={k.image.alt} loading="lazy" />
+          <img src={k.image.src} alt={k.image.alt} width={1440} height={900} loading="lazy" />
         </figure>
       )}
       <header className="case-head">

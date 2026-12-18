@@ -107,6 +107,7 @@ export const fr: SiteContent = {
         resultHeading: "Pages",
         result: "Accueil, configurateur, réservation d'essai.",
         stack: ["Next.js", "React", "TypeScript"],
+        image: { src: "/projects/velo-noir.webp", alt: "Page d'accueil de Velo Noir : en-tête sombre, titre et vélo électrique illustré avec des pastilles de couleur" },
         links: { github: "https://github.com/ClementGeyer/velo-noir" },
       },
       {
@@ -119,6 +120,7 @@ export const fr: SiteContent = {
         resultHeading: "Pages",
         result: "Accueil, configurateur de parfum, réservation d'ateliers.",
         stack: ["Next.js", "React", "TypeScript"],
+        image: { src: "/projects/maison-verre.webp", alt: "Page d'accueil de Maison Verre : mise en page éditoriale aux tons chauds avec un titre et un flacon de parfum illustré" },
         links: { github: "https://github.com/ClementGeyer/maison-verre-studio" },
       },
       {
@@ -131,6 +133,7 @@ export const fr: SiteContent = {
         resultHeading: "Pages",
         result: "Accueil, démo du portail, tarifs.",
         stack: ["Next.js", "React", "TypeScript"],
+        image: { src: "/projects/northbeam.webp", alt: "Page d'accueil de Northbeam : mise en page claire avec un titre et un aperçu de la timeline du portail client" },
         links: { github: "https://github.com/ClementGeyer/northbeam-portal" },
       },
     ],
