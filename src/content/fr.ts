@@ -11,21 +11,47 @@ export const fr: SiteContent = {
   nav: {
     ariaLabel: "Principale",
     links: [
+      { href: "#services", label: "Services" },
       { href: "#work", label: "Projets" },
       { href: "#how-i-work", label: "Méthode" },
       { href: "#about", label: "À propos" },
     ],
-    contact: "Contact",
+    contact: "Me contacter",
     langLabel: "Language / Langue",
   },
   hero: {
+    pill: "Disponible pour de nouveaux projets",
     title: "Développeur web freelance",
-    subline: "Développeur indépendant : vous travaillez directement avec moi, du premier appel à la mise en ligne.",
+    subline: "Sites et applications web pour des clients en France et à l'étranger.",
+    stack: "Je développe principalement avec Next.js, ainsi que des applications mobiles et des backends avec Firebase ou d'autres solutions. J'utilise aussi des outils d'IA au quotidien et je m'intéresse de près à ce domaine.",
     cta: "Parlez-moi de votre projet",
-    secondary: "Voir les études de cas",
-    proof: "Disponible pour de nouveaux projets · Basé en France (heure de Paris)",
-    languagesLabel: "Langues",
-    languages: "English · Français",
+    secondary: "Voir les projets",
+    facts: [
+      { label: "Spécialités", value: "Next.js · Apps web · Mobile · Backends" },
+      { label: "Localisation", value: "France · À distance (CET)" },
+      { label: "Langues", value: "Français · English" },
+      { label: "Profils", links: [{ href: "https://github.com/ClementGeyer", label: "GitHub" }, { href: "https://www.linkedin.com/in/cl%C3%A9ment-geyer-1445a8200/", label: "LinkedIn" }, { href: "https://www.malt.fr/profile/clementgeyer", label: "Malt" }] },
+    ],
+  },
+  services: {
+    eyebrow: "Services",
+    title: "Ce que je construis",
+    cards: [
+      { title: "Sites et applications web Next.js", text: "Sites sur mesure, applications web, portails clients et outils métier internes développés avec Next.js et React.", footer: "Next.js · React · TypeScript" },
+      { title: "Applications mobiles", text: "Applications mobiles multiplateformes et outils terrain connectés à votre plateforme web.", footer: "React Native · iOS & Android" },
+      { title: "Backends et données", text: "Authentification, bases de données, API, interfaces d'administration et intégrations sur Firebase ou backends sur mesure.", footer: "Firebase · Node.js · APIs" },
+      { title: "Développement assisté par IA et intégrations IA", text: "Utilisation d'outils de développement IA au quotidien pour livrer un code propre efficacement, et intégration de fonctionnalités IA concrètes quand elles répondent au besoin.", footer: "Outils IA · API LLM" },
+    ],
+  },
+  stack: {
+    eyebrow: "Stack",
+    title: "Stack technique",
+    rows: [
+      { label: "Web & Frontend", chips: ["Next.js", "React", "TypeScript", "JavaScript", "HTML / CSS"] },
+      { label: "Mobile", chips: ["React Native", "iOS & Android"] },
+      { label: "Backend & Données", chips: ["Firebase", "Node.js", "PHP", "REST APIs"] },
+      { label: "IA & Outils", chips: ["Outils de code IA", "API LLM", "Git & GitHub"] },
+    ],
   },
   work: {
     title: "Projets choisis",

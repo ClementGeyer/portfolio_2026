@@ -11,21 +11,47 @@ export const en: SiteContent = {
   nav: {
     ariaLabel: "Main",
     links: [
+      { href: "#services", label: "Services" },
       { href: "#work", label: "Work" },
-      { href: "#how-i-work", label: "How I work" },
+      { href: "#how-i-work", label: "Process" },
       { href: "#about", label: "About" },
     ],
     contact: "Contact",
     langLabel: "Language / Langue",
   },
   hero: {
+    pill: "Available for new projects",
     title: "Freelance web developer",
-    subline: "Solo developer: you work directly with me from first call to launch.",
+    subline: "Websites and web apps for clients in France and abroad.",
+    stack: "I mainly build with Next.js, alongside mobile apps and Firebase or custom backends. I also use AI tools in my workflow and follow the AI field closely.",
     cta: "Tell me about your project",
-    secondary: "See case studies",
-    proof: "Available for new projects · Based in France (CET)",
-    languagesLabel: "Languages",
-    languages: "English · Français",
+    secondary: "See selected work",
+    facts: [
+      { label: "Focus", value: "Next.js · Web apps · Mobile · Backends" },
+      { label: "Location", value: "France · Remote (CET)" },
+      { label: "Languages", value: "English · Français" },
+      { label: "Profiles", links: [{ href: "https://github.com/ClementGeyer", label: "GitHub" }, { href: "https://www.linkedin.com/in/cl%C3%A9ment-geyer-1445a8200/", label: "LinkedIn" }, { href: "https://www.malt.fr/profile/clementgeyer", label: "Malt" }] },
+    ],
+  },
+  services: {
+    eyebrow: "Services",
+    title: "What I build",
+    cards: [
+      { title: "Websites & Next.js web apps", text: "Custom websites, web applications, client portals, and internal business tools built with Next.js and React.", footer: "Next.js · React · TypeScript" },
+      { title: "Mobile apps", text: "Cross-platform mobile apps and companion field tools connected to your web platform.", footer: "React Native · iOS & Android" },
+      { title: "Backends & data", text: "Authentication, databases, APIs, admin panels, and third-party integrations on Firebase or custom backends.", footer: "Firebase · Node.js · APIs" },
+      { title: "AI-assisted development & AI features", text: "Using AI coding tools in daily development to ship maintainable code efficiently, and integrating practical AI features when they fit the product.", footer: "AI workflows · LLM APIs" },
+    ],
+  },
+  stack: {
+    eyebrow: "Stack",
+    title: "Tech stack",
+    rows: [
+      { label: "Web & Frontend", chips: ["Next.js", "React", "TypeScript", "JavaScript", "HTML / CSS"] },
+      { label: "Mobile", chips: ["React Native", "iOS & Android"] },
+      { label: "Backend & Data", chips: ["Firebase", "Node.js", "PHP", "REST APIs"] },
+      { label: "AI & Workflow", chips: ["AI coding tools", "LLM APIs", "Git & GitHub"] },
+    ],
   },
   work: {
     title: "Selected work",
