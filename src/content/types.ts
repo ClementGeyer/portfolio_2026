@@ -9,7 +9,9 @@ export interface CaseStudy {
   built: string;
   resultHeading: string;
   result: string;
-  stack: string;
+  stack: string[];
+  image?: { src: string; alt: string };
+  links?: { live?: string; github?: string };
 }
 
 export interface Step {
@@ -45,15 +47,32 @@ export interface SiteContent {
   services: { eyebrow: string; title: string; cards: { title: string; text: string; footer: string }[] };
   stack: { eyebrow: string; title: string; rows: { label: string; chips: string[] }[] };
   work: {
+    eyebrow: string;
     title: string;
+    stackLabel: string;
+    liveLabel: string;
+    githubLabel: string;
     cases: CaseStudy[];
     more: string;
     ctaLine: string;
     cta: string;
   };
-  how: { title: string; steps: Step[] };
-  about: { title: string; paragraphs: string[] };
-  contact: { title: string; email: string; reply: string; where: string };
+  how: { eyebrow: string; title: string; steps: Step[] };
+  about: {
+    eyebrow: string;
+    title: string;
+    paragraphs: string[];
+    card: { title: string; rows: { label: string; value?: string; links?: NavLink[] }[] };
+  };
+  contact: {
+    eyebrow: string;
+    title: string;
+    email: string;
+    where: string;
+    copyLabel: string;
+    copiedLabel: string;
+    links: NavLink[];
+  };
   footer: { copy: string; links: NavLink[] };
   notFound: {
     title: string;
