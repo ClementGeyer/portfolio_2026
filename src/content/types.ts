@@ -34,14 +34,16 @@ export interface SiteContent {
   skipLink: string;
   nav: { ariaLabel: string; links: NavLink[]; contact: string; langLabel: string };
   hero: {
+    pill: string;
     title: string;
     subline: string;
+    stack: string;
     cta: string;
     secondary: string;
-    proof: string;
-    languagesLabel: string;
-    languages: string;
+    facts: { label: string; value?: string; links?: NavLink[] }[];
   };
+  services: { eyebrow: string; title: string; cards: { title: string; text: string; footer: string }[] };
+  stack: { eyebrow: string; title: string; rows: { label: string; chips: string[] }[] };
   work: {
     title: string;
     cases: CaseStudy[];

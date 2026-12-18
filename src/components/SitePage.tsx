@@ -1,37 +1,20 @@
 import type { SiteContent } from "@/content/types";
-import LangSwitch from "./LangSwitch";
+import SiteHeader from "./SiteHeader";
+import Hero from "./Hero";
+import Services from "./Services";
+import TechStack from "./TechStack";
+import LangSwitcher from "./LangSwitcher";
 import ScrollEffects from "./ScrollEffects";
 
 export default function SitePage({ c }: { c: SiteContent }) {
   return (
     <>
-      <a className="skip-link" href="#main">{c.skipLink}</a>
-      <header className="top">
-        <div className="top-inner">
-          <a className="brand" href="#hero">Clément Geyer</a>
-          <nav className="top-nav" aria-label={c.nav.ariaLabel}>
-            {c.nav.links.map((l) => (
-              <a key={l.href} className="nav-section" href={l.href}>{l.label}</a>
-            ))}
-            <LangSwitch c={c} />
-            <a href="#contact">{c.nav.contact}</a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader c={c} />
 
       <main id="main">
-        <section id="hero" className="section">
-          <h1>{c.hero.title}</h1>
-          <p className="subline">{c.hero.subline}</p>
-          <div className="hero-actions">
-            <a className="cta" href="#contact">{c.hero.cta}</a>
-            <a className="hero-link" href="#work">{c.hero.secondary}</a>
-          </div>
-          <p className="proof">{c.hero.proof}</p>
-          <dl className="meta">
-            <div><dt>{c.hero.languagesLabel}</dt><dd>{c.hero.languages}</dd></div>
-          </dl>
-        </section>
+        <Hero c={c} />
+        <Services c={c} />
+        <TechStack c={c} />
 
         <section id="work" className="section" aria-labelledby="work-title">
           <h2 id="work-title">{c.work.title}</h2>
@@ -101,7 +84,7 @@ export default function SitePage({ c }: { c: SiteContent }) {
               <li key={l.href}><a href={l.href}>{l.label}</a></li>
             ))}
           </ul>
-          <LangSwitch c={c} />
+          <LangSwitcher c={c} />
           <p className="foot-copy">{c.footer.copy}</p>
         </div>
       </footer>
