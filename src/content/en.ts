@@ -54,6 +54,10 @@ export const en: SiteContent = {
     ],
   },
   work: {
+    eyebrow: "WORK",
+    stackLabel: "Stack",
+    liveLabel: "Live site",
+    githubLabel: "GitHub",
     title: "Selected work",
     cases: [
       {
@@ -65,7 +69,7 @@ export const en: SiteContent = {
         built: "Contributed across the web platform and companion mobile app as part of the engineering team, shipping features and improvements throughout the codebase.",
         resultHeading: "Result",
         result: "Production platform used daily by facilities across France.",
-        stack: "Stack: Next.js, Firebase",
+        stack: ["Next.js", "Firebase"],
       },
       {
         label: "Apprenticeship · Sep 2021 – Sep 2022",
@@ -76,7 +80,7 @@ export const en: SiteContent = {
         built: "Built web modules for site tracking, shift and task allocation, time logging, equipment and subcontracting requests, and reporting, plus photo uploads and digital signatures on the mobile app.",
         resultHeading: "Result",
         result: "End-to-end site tracking connecting field crews and office staff in one internal tool.",
-        stack: "Stack: PHP, JavaScript, ReactJS, HTML/CSS, React Native",
+        stack: ["PHP", "JavaScript", "ReactJS", "HTML/CSS", "React Native"],
       },
       {
         label: "Internship · Apr – Jul 2021",
@@ -87,7 +91,7 @@ export const en: SiteContent = {
         built: "Completed the time-tracking and categorization module, expense entry (transport, fuel, parking), and an admin validation panel with PDF and XLSX exports.",
         resultHeading: "Result",
         result: "Centralized review of employee hours and expenses with accounting-ready exports.",
-        stack: "Stack: ReactJS, NodeJS",
+        stack: ["ReactJS", "NodeJS"],
       },
     ],
     more: "Alongside these, I've built smaller client projects and personal tools ranging from marketing sites to custom integrations.",
@@ -95,6 +99,7 @@ export const en: SiteContent = {
     cta: "Tell me about your project",
   },
   how: {
+    eyebrow: "PROCESS",
     title: "How I work",
     steps: [
       { title: "Tell me about your project", text: "Send me a few lines on your goals and timeline. We book a short call to talk it through." },
@@ -103,18 +108,31 @@ export const en: SiteContent = {
     ],
   },
   about: {
+    eyebrow: "ABOUT",
     title: "About",
     paragraphs: [
-      "I'm a freelance web developer. I build and ship websites and web apps for clients, from the first conversation to launch.",
-      "I work solo, so you talk directly to the person writing the code.",
+      "I'm a freelance web developer. I build and ship websites, web apps, mobile apps, and backends for clients, from the first conversation to launch.",
+      "Most of my web work is built with Next.js, paired with Firebase or other backends when a project needs data, authentication, or APIs. I also use AI tools daily in my development workflow and follow the AI field closely.",
       "I work in English and French. I'm based in France, on Central European Time (CET), and take on projects in France and abroad.",
     ],
+    card: {
+      title: "In practice",
+      rows: [
+        { label: "Location", value: "France · Remote (CET)" },
+        { label: "Languages", value: "English · Français" },
+        { label: "Availability", value: "Available for new projects" },
+        { label: "Profiles", links: [{ href: "https://github.com/ClementGeyer", label: "GitHub" }, { href: "https://www.linkedin.com/in/cl%C3%A9ment-geyer-1445a8200/", label: "LinkedIn" }, { href: "https://www.malt.fr/profile/clementgeyer", label: "Malt" }] },
+      ],
+    },
   },
   contact: {
+    eyebrow: "CONTACT",
     title: "Tell me about your project",
     email: "cge.devpro@gmail.com",
-    reply: "I reply within 1 business day.",
     where: "France · Central European Time (CET)",
+    copyLabel: "Copy email",
+    copiedLabel: "Copied",
+    links: [{ href: "https://github.com/ClementGeyer", label: "GitHub" }, { href: "https://www.linkedin.com/in/cl%C3%A9ment-geyer-1445a8200/", label: "LinkedIn" }, { href: "https://www.malt.fr/profile/clementgeyer", label: "Malt" }],
   },
   footer: {
     copy: "© 2026 Clément Geyer",

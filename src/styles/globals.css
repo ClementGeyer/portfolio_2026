@@ -148,7 +148,7 @@ main section[id] { scroll-margin-top: var(--header-h); }
 
 /* Eyebrow, services, stack */
 .eyebrow { margin: 0 0 var(--space-2); font-size: 0.75rem; font-weight: var(--weight-semibold); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); }
-#services > h2, #stack > h2 { margin-bottom: var(--space-6); }
+#services > h2, #stack > h2, #work > h2, #how-i-work > h2, #about > h2 { margin-bottom: var(--space-6); }
 .service-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
 .service-card { display: flex; flex-direction: column; background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: 6px; padding: var(--space-5); }
 .service-num { font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-accent); margin-bottom: var(--space-2); }
@@ -163,16 +163,15 @@ main section[id] { scroll-margin-top: var(--header-h); }
 .chips li { padding: var(--space-1) var(--space-3); background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--radius); font-size: var(--text-sm); }
 
 /* Case studies: simple cards in a grid, tokens only, no shadows */
-#work > h2 { margin-bottom: var(--space-6); }
 .case-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: stretch; }
 .case-card {
   display: flex;
   flex-direction: column;
   background: var(--color-surface);
   border: 1px solid var(--color-rule);
-  border-radius: var(--radius);
+  border-radius: 6px;
   box-shadow: none;
-  padding: var(--space-4);
+  padding: var(--space-5);
 }
 .case-label {
   margin: 0 0 var(--space-2);
@@ -196,7 +195,9 @@ main section[id] { scroll-margin-top: var(--header-h); }
 }
 .case-body > h4:first-child { margin-top: 0; }
 .case-body p { margin-bottom: var(--space-2); }
-.case-stack { margin-top: auto; padding-top: var(--space-4); font-size: var(--text-xs); color: var(--color-muted); }
+.case-stack { list-style: none; margin: auto 0 0; padding: var(--space-3) 0 0; border-top: 1px solid var(--color-rule); display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--text-xs); color: var(--color-muted); }
+.case-body > p:last-of-type, .case-links { margin-bottom: var(--space-4); }
+.case-stack li { padding: 2px var(--space-2); border: 1px solid var(--color-rule); border-radius: var(--radius); }
 .case-links { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-3); }
 .case-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .case-more { margin-top: var(--space-7); max-width: var(--measure); color: var(--color-muted); }
@@ -204,6 +205,46 @@ main section[id] { scroll-margin-top: var(--header-h); }
 .work-cta { margin-top: var(--space-7); }
 .work-cta-line { margin: 0 0 var(--space-3); font-family: var(--font-display); font-weight: var(--weight-semibold); font-size: var(--text-h3); line-height: var(--leading-heading); }
 .work-cta .cta { min-height: 44px; }
+
+/* Contact band: full-bleed background, container inside, single left-aligned column */
+.band { background: var(--color-band); }
+.band-inner { max-width: var(--container); margin: 0 auto; padding: var(--space-8) var(--gutter); }
+.band h2 { margin-bottom: var(--space-5); }
+.contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: 0 0 var(--space-4); }
+.contact-mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-h3);
+  line-height: var(--leading-heading);
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.contact-mail:hover { color: var(--color-accent-hover); }
+.copy-btn {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  background: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+.copy-btn:hover { border-color: var(--color-ink); }
+.copy-status { font-size: var(--text-sm); color: var(--color-muted); min-width: 4.5rem; }
+.contact-where { margin: 0 0 var(--space-3); color: var(--color-muted); font-size: var(--text-sm); }
+.contact-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+.contact-links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.cta { min-height: 44px; }
 
 /* Contact band: full-bleed background, container inside, single left-aligned column */
 .band { background: var(--color-band); }
@@ -236,7 +277,8 @@ main section[id] { scroll-margin-top: var(--header-h); }
 
 /* How I work: numbered steps, no icons */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6); }
-.steps > li { border-top: 2px solid var(--color-accent); padding-top: var(--space-4); }
+.steps > li { border-top: 2px solid var(--color-rule); padding-top: var(--space-4); transition: border-color 0.2s; }
+.steps > li:hover { border-top-color: var(--color-accent); }
 .steps h3 { margin-bottom: var(--space-2); }
 .steps p { margin: 0; }
 .step-num {
@@ -249,10 +291,14 @@ main section[id] { scroll-margin-top: var(--header-h); }
   color: var(--color-accent);
 }
 
-/* About: photo slot (4:5, 2px radius) is optional; text spans the full content width without it */
-.about-photo { margin: 0 0 var(--space-5); }
-.about-photo picture, .about-photo img { display: block; }
-.about-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+/* About: prose plus compact factual card */
+.about-text p { margin-bottom: var(--space-4); }
+.about-card { background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: 6px; padding: var(--space-5); margin-top: var(--space-5); align-self: start; }
+.about-card h3 { font-size: var(--text-lg); margin-bottom: var(--space-3); }
+.about-card dl { margin: 0; }
+.about-row { padding: var(--space-3) 0; border-top: 1px solid var(--color-rule); }
+.about-row dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: var(--space-1); }
+.about-row dd { margin: 0; }
 
 /* Footer: hairline rule above, contact details and language switch */
 .foot { color: var(--color-muted); font-size: var(--text-xs); }
@@ -298,21 +344,20 @@ main section[id] { scroll-margin-top: var(--header-h); }
   #hero { padding-top: var(--space-8); padding-bottom: var(--space-9); }
   #hero > .hero-main { grid-column: 1 / 8; }
   #hero > .facts { grid-column: 9 / 13; margin: 0; align-self: start; }
-  #services > *, #stack > * { grid-column: 1 / 13; }
-  #services, #stack { display: block; }
+  #services, #stack, #work, #how-i-work { display: block; }
 
   /* Work: heading in cols 1-3; grid, note and CTA span the full width below */
-  #work > .case-grid, #work > .case-more, #work > .work-cta { grid-column: 1 / 13; }
-  .work-cta { grid-column: 1 / 13 !important; }
   .band-inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-5); padding-top: var(--space-9); padding-bottom: var(--space-9); }
   .band-inner > * { grid-column: 1 / 9; }
 
   /* How I work: steps in cols 4-6, 7-9, 10-12 */
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-5); }
 
-  /* About: photo in cols 4-7, text in cols 8-12 (text spans 4-12 when there is no photo) */
-  #about > .about-photo { grid-column: 4 / 8; grid-row: 1 / 3; margin: 0; }
-  #about > .about-photo + .about-text { grid-column: 8 / 13; grid-row: 1; }
+  /* About: prose in cols 1-7, card in cols 9-12 */
+  #about > .eyebrow { grid-column: 1 / 8; grid-row: 1; }
+  #about > h2 { grid-column: 1 / 8; grid-row: 2; margin-bottom: var(--space-5); }
+  #about > .about-text { grid-column: 1 / 8; grid-row: 3; }
+  #about > .about-card { grid-column: 9 / 13; grid-row: 3; margin-top: 0; }
   .foot-inner { padding-bottom: var(--space-7); }
 }
 

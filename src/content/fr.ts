@@ -54,6 +54,10 @@ export const fr: SiteContent = {
     ],
   },
   work: {
+    eyebrow: "PROJETS",
+    stackLabel: "Stack",
+    liveLabel: "Site en ligne",
+    githubLabel: "GitHub",
     title: "Projets choisis",
     cases: [
       {
@@ -65,7 +69,7 @@ export const fr: SiteContent = {
         built: "Contribution transversale sur l'ensemble de la codebase web et de l'application mobile : nouvelles fonctionnalités, maintenance et améliorations continues au sein de l'équipe.",
         resultHeading: "Résultat",
         result: "Plateforme en production utilisée au quotidien par des sites répartis dans toute la France.",
-        stack: "Stack : Next.js, Firebase",
+        stack: ["Next.js", "Firebase"],
       },
       {
         label: "Alternance · sept. 2021 – sept. 2022",
@@ -76,7 +80,7 @@ export const fr: SiteContent = {
         built: "Développement de modules web (tableau de suivi filtrable, répartition des heures et tâches, pointage avant/pendant/après chantier, gestion des machines et sous-traitance, statistiques) et contribution à l'application mobile (envoi de photos, signature).",
         resultHeading: "Résultat",
         result: "Suivi complet des chantiers du terrain jusqu'au bureau sur un seul outil interne.",
-        stack: "Stack : PHP, JavaScript, ReactJS, HTML/CSS, React Native",
+        stack: ["PHP", "JavaScript", "ReactJS", "HTML/CSS", "React Native"],
       },
       {
         label: "Stage · avr. – juil. 2021",
@@ -87,7 +91,7 @@ export const fr: SiteContent = {
         built: "Finalisation des modules de pointage avec catégorisation des heures, saisie des notes de frais (transport, carburant, parking) et interface d'administration pour valider les saisies avec exports PDF et XLSX.",
         resultHeading: "Résultat",
         result: "Validation centralisée des heures et frais des employés, avec exports prêts pour la comptabilité.",
-        stack: "Stack : ReactJS, NodeJS",
+        stack: ["ReactJS", "NodeJS"],
       },
     ],
     more: "En parallèle, j'ai réalisé plusieurs missions plus courtes et projets personnels (sites vitrines, intégrations et outils sur mesure).",
@@ -95,6 +99,7 @@ export const fr: SiteContent = {
     cta: "Parlez-moi de votre projet",
   },
   how: {
+    eyebrow: "MÉTHODE",
     title: "Comment ça se passe",
     steps: [
       { title: "Parlez-moi de votre projet", text: "Envoyez-moi quelques lignes sur vos objectifs et votre calendrier. Nous fixons un court appel pour en discuter." },
@@ -103,18 +108,31 @@ export const fr: SiteContent = {
     ],
   },
   about: {
+    eyebrow: "À PROPOS",
     title: "À propos",
     paragraphs: [
-      "Je suis développeur web freelance. Je conçois et mets en ligne des sites et des applications web pour mes clients, du premier échange jusqu'au lancement.",
-      "Je travaille en solo : vous échangez directement avec la personne qui écrit le code.",
+      "Je suis développeur web freelance. Je conçois et mets en ligne des sites, des applications web, des applications mobiles et des backends pour mes clients, du premier échange jusqu'au lancement.",
+      "Je développe principalement mes projets web avec Next.js, associés à Firebase ou à d'autres backends lorsqu'il faut gérer des données, l'authentification ou des API. J'utilise aussi des outils d'IA au quotidien dans mon travail et je m'intéresse de près au domaine de l'IA.",
       "Je travaille en français et en anglais. Je suis basé en France, en heure d'Europe centrale (CET), et je prends des projets en France comme à l'étranger.",
     ],
+    card: {
+      title: "En pratique",
+      rows: [
+        { label: "Localisation", value: "France · À distance (CET)" },
+        { label: "Langues", value: "Français · English" },
+        { label: "Disponibilité", value: "Disponible pour de nouveaux projets" },
+        { label: "Profils", links: [{ href: "https://github.com/ClementGeyer", label: "GitHub" }, { href: "https://www.linkedin.com/in/cl%C3%A9ment-geyer-1445a8200/", label: "LinkedIn" }, { href: "https://www.malt.fr/profile/clementgeyer", label: "Malt" }] },
+      ],
+    },
   },
   contact: {
+    eyebrow: "CONTACT",
     title: "Parlez-moi de votre projet",
     email: "cge.devpro@gmail.com",
-    reply: "Je réponds sous 1 jour ouvré.",
     where: "France · Heure d'Europe centrale (CET)",
+    copyLabel: "Copier l'e-mail",
+    copiedLabel: "Copié",
+    links: [{ href: "https://github.com/ClementGeyer", label: "GitHub" }, { href: "https://www.linkedin.com/in/cl%C3%A9ment-geyer-1445a8200/", label: "LinkedIn" }, { href: "https://www.malt.fr/profile/clementgeyer", label: "Malt" }],
   },
   footer: {
     copy: "© 2026 Clément Geyer",
