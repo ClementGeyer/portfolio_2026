@@ -1,4 +1,44 @@
-import type { SiteContent } from "@/content/types";
+import type { CaseStudy, SiteContent } from "@/content/types";
+
+type Work = SiteContent["work"];
+
+function CaseCard({ k, w, concept = false }: { k: CaseStudy; w: Work; concept?: boolean }) {
+  const Title = concept ? "h4" : "h3";
+  const Label = concept ? "h5" : "h4";
+  return (
+    <article className="case case-card">
+      {k.image && (
+        <figure className="case-media">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={k.image.src} alt={k.image.alt} loading="lazy" />
+        </figure>
+      )}
+      <header className="case-head">
+        <p className="case-label">{k.label}</p>
+        <Title className="case-title">{k.title}</Title>
+      </header>
+      <div className="case-body">
+        <Label>{k.problemHeading}</Label>
+        <p>{k.problem}</p>
+        <Label>{k.builtHeading}</Label>
+        <p>{k.built}</p>
+        <Label>{k.resultHeading}</Label>
+        <p>{k.result}</p>
+        {k.links && (k.links.live || k.links.github) && (
+          <div className="case-links">
+            {k.links.live && <a href={k.links.live}>{w.liveLabel}</a>}
+            {k.links.github && <a href={k.links.github}>{w.githubLabel}</a>}
+          </div>
+        )}
+        <ul className="case-stack" aria-label={w.stackLabel}>
+          {k.stack.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  );
+}
 
 export default function SelectedWork({ c }: { c: SiteContent }) {
   const w = c.work;
@@ -8,37 +48,14 @@ export default function SelectedWork({ c }: { c: SiteContent }) {
       <h2 id="work-title">{w.title}</h2>
       <div className="case-grid">
         {w.cases.map((k) => (
-          <article key={k.title} className="case case-card">
-            {k.image && (
-              <figure className="case-media">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={k.image.src} alt={k.image.alt} loading="lazy" />
-              </figure>
-            )}
-            <header className="case-head">
-              <p className="case-label">{k.label}</p>
-              <h3 className="case-title">{k.title}</h3>
-            </header>
-            <div className="case-body">
-              <h4>{k.problemHeading}</h4>
-              <p>{k.problem}</p>
-              <h4>{k.builtHeading}</h4>
-              <p>{k.built}</p>
-              <h4>{k.resultHeading}</h4>
-              <p>{k.result}</p>
-              {k.links && (k.links.live || k.links.github) && (
-                <div className="case-links">
-                  {k.links.live && <a href={k.links.live}>{w.liveLabel}</a>}
-                  {k.links.github && <a href={k.links.github}>{w.githubLabel}</a>}
-                </div>
-              )}
-              <ul className="case-stack" aria-label={w.stackLabel}>
-                {k.stack.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            </div>
-          </article>
+          <CaseCard key={k.title} k={k} w={w} />
+        ))}
+      </div>
+      <h3 className="work-group-title">{w.conceptTitle}</h3>
+      <p className="work-group-note">{w.conceptNote}</p>
+      <div className="case-grid">
+        {w.concepts.map((k) => (
+          <CaseCard key={k.title} k={k} w={w} concept />
         ))}
       </div>
       <p className="case-more">{w.more}</p>
