@@ -1,4 +1,6 @@
 import type { CaseStudy, SiteContent } from "@/content/types";
+import Eyebrow from "./Eyebrow";
+import { ExternalArrow } from "./icons";
 
 type Work = SiteContent["work"];
 
@@ -24,28 +26,30 @@ function CaseCard({ k, w, concept = false }: { k: CaseStudy; w: Work; concept?: 
         <p>{k.built}</p>
         <Label>{k.resultHeading}</Label>
         <p>{k.result}</p>
-        {k.links && (k.links.live || k.links.github) && (
-          <div className="case-links">
-            {k.links.live && (
-              <a
-                className="btn-outline case-live"
-                href={k.links.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${w.liveLabel}: ${k.title} (${w.newTabLabel})`}
-              >
-                {w.liveLabel}
-                <span className="case-live-arrow" aria-hidden="true">↗</span>
-              </a>
-            )}
-            {k.links.github && <a href={k.links.github}>{w.githubLabel}</a>}
-          </div>
-        )}
-        <ul className="case-stack" aria-label={w.stackLabel}>
-          {k.stack.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
+        <div className="case-foot">
+          {k.links && (k.links.live || k.links.github) && (
+            <div className="case-links">
+              {k.links.live && (
+                <a
+                  className="btn-outline case-live"
+                  href={k.links.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${w.liveLabel}: ${k.title} (${w.newTabLabel})`}
+                >
+                  {w.liveLabel}
+                  <ExternalArrow />
+                </a>
+              )}
+              {k.links.github && <a href={k.links.github}>{w.githubLabel}</a>}
+            </div>
+          )}
+          <ul className="case-stack" aria-label={w.stackLabel}>
+            {k.stack.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </article>
   );
@@ -55,7 +59,7 @@ export default function SelectedWork({ c }: { c: SiteContent }) {
   const w = c.work;
   return (
     <section id="work" className="section" aria-labelledby="work-title">
-      <p className="eyebrow">{w.eyebrow}</p>
+      <Eyebrow n={3}>{w.eyebrow}</Eyebrow>
       <h2 id="work-title">{w.title}</h2>
       <div className="case-grid">
         {w.cases.map((k) => (

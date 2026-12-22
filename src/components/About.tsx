@@ -1,10 +1,11 @@
 import type { SiteContent } from "@/content/types";
+import Eyebrow from "./Eyebrow";
 
 export default function About({ c }: { c: SiteContent }) {
   const a = c.about;
   return (
     <section id="about" className="section" aria-labelledby="about-title">
-      <p className="eyebrow">{a.eyebrow}</p>
+      <Eyebrow n={5}>{a.eyebrow}</Eyebrow>
       <h2 id="about-title">{a.title}</h2>
       <div className="about-text">
         {a.paragraphs.map((p) => (

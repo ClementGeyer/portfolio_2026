@@ -1,10 +1,11 @@
 import type { SiteContent } from "@/content/types";
+import Eyebrow from "./Eyebrow";
 
 export default function Process({ c }: { c: SiteContent }) {
   const h = c.how;
   return (
     <section id="how-i-work" className="section" aria-labelledby="how-title">
-      <p className="eyebrow">{h.eyebrow}</p>
+      <Eyebrow n={4}>{h.eyebrow}</Eyebrow>
       <h2 id="how-title">{h.title}</h2>
       <ol className="steps">
         {h.steps.map((s, i) => (

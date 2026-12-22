@@ -1,10 +1,11 @@
 import type { SiteContent } from "@/content/types";
+import Eyebrow from "./Eyebrow";
 
 export default function Services({ c }: { c: SiteContent }) {
   const s = c.services;
   return (
     <section id="services" className="section" aria-labelledby="services-title">
-      <p className="eyebrow">{s.eyebrow}</p>
+      <Eyebrow n={1}>{s.eyebrow}</Eyebrow>
       <h2 id="services-title">{s.title}</h2>
       <div className="service-grid">
         {s.cards.map((k, i) => (
