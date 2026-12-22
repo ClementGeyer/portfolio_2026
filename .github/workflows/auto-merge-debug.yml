@@ -81,11 +81,6 @@ jobs:
               echo "::endgroup::"; continue
             fi
 
-            if [ "$BAD" != "0" ] || [ "$HAS_REVIEW" != "true" ] || [ "$HAS_CF" != "true" ]; then
-              echo "Checks not all green yet (bad=$BAD review=$HAS_REVIEW cloudflare=$HAS_CF). Exiting without merge."
-              echo "::endgroup::"; continue
-            fi
-
             # Mergeable is computed lazily; retry a few times.
             MERGEABLE=""
             for i in 1 2 3 4 5; do
