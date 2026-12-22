@@ -34,7 +34,7 @@ export interface SiteContent {
   ogLocaleAlternate: string;
   meta: { title: string; description: string };
   skipLink: string;
-  nav: { ariaLabel: string; links: NavLink[]; contact: string; langLabel: string };
+  nav: { ariaLabel: string; links: NavLink[]; contact: string; langLabel: string; themeLabel: string };
   hero: {
     pill: string;
     title: string;

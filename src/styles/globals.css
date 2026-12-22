@@ -47,7 +47,7 @@ a:hover { color: var(--color-accent-hover); text-underline-offset: 0.25em; }
   top: 0;
   z-index: 40;
   min-height: var(--header-h);
-  background: rgba(244, 239, 230, 0.92);
+  background: var(--header-bg);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--color-rule);
@@ -85,7 +85,10 @@ a:hover { color: var(--color-accent-hover); text-underline-offset: 0.25em; }
 .lang a { color: var(--color-ink); }
 .lang [aria-current] { color: var(--color-ink); font-weight: var(--weight-semibold); }
 .lang-sep { color: var(--color-muted); }
-.flag { display: block; flex: none; width: 16px; height: 11px; border-radius: 2px; border: 1px solid rgba(33, 30, 26, 0.15); }
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; background: transparent; color: var(--color-ink); border: 1px solid var(--color-control-border); border-radius: var(--radius); cursor: pointer; transition: border-color 150ms ease, color 150ms ease; }
+.theme-toggle:hover { border-color: var(--color-ink); }
+.theme-toggle svg { display: block; width: 16px; height: 16px; }
+.flag { display: block; flex: none; width: 16px; height: 11px; border-radius: 2px; border: 1px solid var(--flag-border); }
 
 /* Skip link: off-screen until focused */
 .skip-link {
@@ -398,4 +401,11 @@ main section[id] { scroll-margin-top: var(--header-h); }
   .top .lang a, .top .lang [aria-current] { padding: 0 var(--space-1); }
   .top .lang-sep { display: none; }
   .top .top-cta { padding: 0 var(--space-3); font-size: var(--text-xs); }
+}
+
+/* Small phones: brand + EN/FR + theme toggle + CTA do not fit on one line below ~416px
+   (FR needs 364px of content at 360px). Show only the other-language link; the current
+   language is already the page's lang. Toggle and CTA keep their 44px targets. */
+@media (max-width: 25.99rem) {
+  .top .lang [aria-current] { display: none; }
 }

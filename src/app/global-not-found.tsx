@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
+import { themeScript } from "./themeScript";
 import { fontClassName } from "./fonts";
 import { en } from "@/content/en";
 
@@ -16,7 +17,11 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   const n = en.notFound;
   return (
-    <html lang="en" className={fontClassName}>
+    <html lang="en" className={fontClassName} suppressHydrationWarning>
+      <head>
+        <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a className="skip-link" href="#main">{en.skipLink}</a>
         <header className="top">

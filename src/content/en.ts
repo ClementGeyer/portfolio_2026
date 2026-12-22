@@ -18,6 +18,7 @@ export const en: SiteContent = {
     ],
     contact: "Contact",
     langLabel: "Language / Langue",
+    themeLabel: "Dark mode",
   },
   hero: {
     pill: "Available for new projects",
