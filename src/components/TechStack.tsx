@@ -1,10 +1,11 @@
 import type { SiteContent } from "@/content/types";
+import Eyebrow from "./Eyebrow";
 
 export default function TechStack({ c }: { c: SiteContent }) {
   const s = c.stack;
   return (
     <section id="stack" className="section" aria-labelledby="stack-title">
-      <p className="eyebrow">{s.eyebrow}</p>
+      <Eyebrow n={2}>{s.eyebrow}</Eyebrow>
       <h2 id="stack-title">{s.title}</h2>
       <dl className="stack-rows">
         {s.rows.map((r) => (

@@ -24,6 +24,12 @@ export interface NavLink {
   label: string;
 }
 
+export interface ContactLink extends NavLink {
+  /** Short public handle shown next to the label. */
+  handle?: string;
+  icon?: "github" | "linkedin" | "malt";
+}
+
 export interface SiteContent {
   locale: Locale;
   /** Path of this page, with trailing slash. */
@@ -72,10 +78,14 @@ export interface SiteContent {
     eyebrow: string;
     title: string;
     email: string;
+    note: string;
+    locationLabel: string;
     where: string;
+    clockLabel: string;
+    languages: string;
     copyLabel: string;
     copiedLabel: string;
-    links: NavLink[];
+    links: ContactLink[];
   };
   footer: { copy: string; links: NavLink[] };
   notFound: {

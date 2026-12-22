@@ -48,13 +48,21 @@
   --container: 76rem;
   --gutter: 1.25rem;
   --radius: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
   --header-h: 3.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Theme: light is the default; data-theme="dark" is set before paint by src/app/themeScript.ts */
 :root {
   color-scheme: light;
   --header-bg: rgba(244, 239, 230, 0.92);
+  --header-bg-scrolled: rgba(244, 239, 230, 0.96);
+  --color-accent-subtle: rgba(156, 61, 30, 0.08);
   --flag-border: rgba(33, 30, 26, 0.15);
 }
 :root[data-theme="dark"] {
@@ -71,5 +79,7 @@
   --color-control-border: #8C8170;
   --color-status: #6DBF8A;
   --header-bg: rgba(27, 24, 21, 0.92);
+  --header-bg-scrolled: rgba(27, 24, 21, 0.96);
+  --color-accent-subtle: rgba(224, 138, 102, 0.12);
   --flag-border: rgba(237, 229, 216, 0.2);
 }

@@ -1,4 +1,5 @@
 import type { SiteContent } from "@/content/types";
+import { ExternalArrow } from "./icons";
 
 export default function Hero({ c }: { c: SiteContent }) {
   const h = c.hero;
@@ -23,7 +24,12 @@ export default function Hero({ c }: { c: SiteContent }) {
               {f.links && (
                 <ul className="fact-links">
                   {f.links.map((l) => (
-                    <li key={l.href}><a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a></li>
+                    <li key={l.href}>
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" aria-label={`${l.label} (${c.work.newTabLabel})`}>
+                        {l.label}
+                        <ExternalArrow />
+                      </a>
+                    </li>
                   ))}
                 </ul>
               )}
