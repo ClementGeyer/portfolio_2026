@@ -26,7 +26,18 @@ function CaseCard({ k, w, concept = false }: { k: CaseStudy; w: Work; concept?: 
         <p>{k.result}</p>
         {k.links && (k.links.live || k.links.github) && (
           <div className="case-links">
-            {k.links.live && <a href={k.links.live}>{w.liveLabel}</a>}
+            {k.links.live && (
+              <a
+                className="btn-outline case-live"
+                href={k.links.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${w.liveLabel}: ${k.title} (${w.newTabLabel})`}
+              >
+                {w.liveLabel}
+                <span className="case-live-arrow" aria-hidden="true">↗</span>
+              </a>
+            )}
             {k.links.github && <a href={k.links.github}>{w.githubLabel}</a>}
           </div>
         )}

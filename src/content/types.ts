@@ -51,6 +51,7 @@ export interface SiteContent {
     title: string;
     stackLabel: string;
     liveLabel: string;
+    newTabLabel: string;
     githubLabel: string;
     cases: CaseStudy[];
     conceptTitle: string;

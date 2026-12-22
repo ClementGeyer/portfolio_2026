@@ -57,6 +57,7 @@ export const en: SiteContent = {
     eyebrow: "WORK",
     stackLabel: "Stack",
     liveLabel: "Live site",
+    newTabLabel: "opens in a new tab",
     githubLabel: "GitHub",
     title: "Selected work",
     cases: [
@@ -108,7 +109,7 @@ export const en: SiteContent = {
         result: "Home, configurator, test-ride booking.",
         stack: ["Next.js", "React", "TypeScript"],
         image: { src: "/projects/velo-noir.webp", alt: "Velo Noir home page: dark header, headline and an illustrated electric bike with colour swatches" },
-        links: { github: "https://github.com/ClementGeyer/velo-noir" },
+        links: { live: "https://velo-noir.vercel.app" },
       },
       {
         label: "Concept project · Fictional brand · 2026",
@@ -121,7 +122,7 @@ export const en: SiteContent = {
         result: "Home, scent configurator, workshop booking.",
         stack: ["Next.js", "React", "TypeScript"],
         image: { src: "/projects/maison-verre.webp", alt: "Maison Verre home page: warm editorial layout with a headline and an illustrated perfume bottle" },
-        links: { github: "https://github.com/ClementGeyer/maison-verre-studio" },
+        links: { live: "https://maison-verre-studio.vercel.app" },
       },
       {
         label: "Concept project · Fictional brand · 2026",
@@ -134,7 +135,7 @@ export const en: SiteContent = {
         result: "Home, portal demo, pricing.",
         stack: ["Next.js", "React", "TypeScript"],
         image: { src: "/projects/northbeam.webp", alt: "Northbeam home page: light layout with a headline and a preview of the client portal timeline" },
-        links: { github: "https://github.com/ClementGeyer/northbeam-portal" },
+        links: { live: "https://northbeam-portal-nu.vercel.app" },
       },
     ],
     more: "Alongside these, I've built smaller client projects and personal tools ranging from marketing sites to custom integrations.",
