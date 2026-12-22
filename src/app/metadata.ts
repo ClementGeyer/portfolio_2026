@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { SiteContent } from "@/content/types";
 
-export const SITE_URL = "https://portfolio-2026-8uf.pages.dev";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://clementgeyer.com";
 
 export function buildMetadata(c: SiteContent): Metadata {
   return {

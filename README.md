@@ -6,7 +6,7 @@ One-page freelance portfolio for Clément Geyer, solo freelance web developer wo
 The site is built by Claude Code from issue-driven instructions. Each GitHub issue describes one piece of work with acceptance criteria; implement issues one at a time.
 
 ## Stack
-Next.js 15 (App Router, TypeScript, React 19) with `output: "export"` for Cloudflare Pages. Plain CSS (`src/styles/tokens.css`, `globals.css`), self-hosted fonts from `fonts/` via `next/font/local`. Node 20 (`.nvmrc`).
+Next.js 15 (App Router, TypeScript, React 19) with `output: "export"` for Vercel. Plain CSS (`src/styles/tokens.css`, `globals.css`), self-hosted fonts from `fonts/` via `next/font/local`. Node 20 (`.nvmrc`).
 
 ## Local commands
 
@@ -17,13 +17,15 @@ npm run build   # static export in out/
 npm start       # serve out/ locally (npx serve out)
 ```
 
-## Deploying to Cloudflare Pages
+## Deploying to Vercel
 
 | Setting | Value |
 | --- | --- |
+| Framework preset | Next.js |
 | Build command | `npm run build` |
-| Build output directory | `out` |
-| Node.js version | 20 (`NODE_VERSION=20`, also set in `.nvmrc`) |
+| Output directory | `out` |
+| Node.js version | 20.x |
+| `NEXT_PUBLIC_SITE_URL` (optional) | Canonical site URL; defaults to `https://clementgeyer.com` |
 
 `main` is production; work lands in `debug` first and is promoted to `main` by hand. Static SEO assets (`robots.txt`, `sitemap.xml`, `favicon.svg`, `apple-touch-icon.png`, `og.png`) live in `public/` and are copied to `out/`.
 
