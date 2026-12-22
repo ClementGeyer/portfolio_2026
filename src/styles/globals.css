@@ -200,6 +200,9 @@ main section[id] { scroll-margin-top: var(--header-h); }
 .case-stack li { padding: 2px var(--space-2); border: 1px solid var(--color-rule); border-radius: var(--radius); }
 .case-links { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-3); }
 .case-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.case-links .case-live { gap: var(--space-2); background: var(--color-surface); font-size: var(--text-sm); }
+.case-links .case-live:hover { border-color: var(--color-ink); background: var(--color-band); }
+.case-live-arrow { color: var(--color-accent); }
 .work-group-title { margin: var(--space-7) 0 var(--space-2); font-family: var(--font-display); font-weight: var(--weight-semibold); font-size: var(--text-h3); line-height: var(--leading-heading); }
 .work-group-note { max-width: var(--measure); margin: 0 0 var(--space-5); color: var(--color-muted); }
 .case-more { margin-top: var(--space-7); max-width: var(--measure); color: var(--color-muted); }
