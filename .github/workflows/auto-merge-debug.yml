@@ -8,7 +8,7 @@ on:
     types: [completed]
   status:
   workflow_run:
-    workflows: ["Claude Code Review"]
+    workflows: ["Claude Code Review", "CI"]
     types: [completed]
 
 permissions:
@@ -16,6 +16,7 @@ permissions:
   pull-requests: write
   checks: read
   statuses: read
+  actions: write # starts the next issue after a merge
 
 concurrency:
   group: auto-merge-${{ github.event.pull_request.head.sha || github.event.check_suite.head_sha || github.event.workflow_run.head_sha || github.event.sha }}
@@ -73,11 +74,25 @@ jobs:
               + [$s[] | select(.state != "success") | .context] | length')
             HAS_REVIEW=$(jq -n --argjson r "$RUNS" --argjson s "$STATUSES" '
               ([$r[].name] + [$s[].context]) | any(ascii_downcase | contains("claude-review"))')
-            HAS_VERCEL=$(jq -n --argjson r "$RUNS" --argjson s "$STATUSES" '
-              ([$r[].name] + [$s[].context]) | any(ascii_downcase | startswith("vercel"))')
+            HAS_CI=$(jq -n --argjson r "$RUNS" '[$r[].name] | any(. == "ci")')
+            PENDING=$(jq -n --argjson r "$RUNS" --argjson s "$STATUSES" '
+              [$r[] | select(.status != "completed")] + [$s[] | select(.state == "pending")] | length')
 
-            if [ "$BAD" != "0" ] || [ "$HAS_REVIEW" != "true" ] || [ "$HAS_VERCEL" != "true" ]; then
-              echo "Checks not all green yet (bad=$BAD review=$HAS_REVIEW vercel=$HAS_VERCEL). Exiting without merge."
+            if [ "$PENDING" != "0" ] || [ "$HAS_REVIEW" != "true" ] || [ "$HAS_CI" != "true" ]; then
+              echo "Checks still running (pending=$PENDING review=$HAS_REVIEW ci=$HAS_CI)."
+              echo "::endgroup::"; continue
+            fi
+
+            # claude-review stays green even when it finds bugs: open comments must block the merge.
+            THREADS=$(gh api graphql -F n="$N" -f owner="${REPO%/*}" -f name="${REPO#*/}" -f query='
+              query($owner: String!, $name: String!, $n: Int!) {
+                repository(owner: $owner, name: $name) { pullRequest(number: $n) {
+                  reviewThreads(first: 100) { nodes { isResolved isOutdated } } } } }' \
+              --jq '[.data.repository.pullRequest.reviewThreads.nodes[] | select((.isResolved or .isOutdated) | not)] | length')
+
+            if [ "$BAD" != "0" ] || [ "$THREADS" != "0" ]; then
+              echo "Not merging (failed checks=$BAD, open review comments=$THREADS)."
+              gh workflow run next-issue.yml --repo "$REPO" --ref debug || true
               echo "::endgroup::"; continue
             fi
 
@@ -92,6 +107,7 @@ jobs:
             CUR=$(jq -r .head.sha <<<"$PR")
             if [ "$MERGEABLE" != "true" ] || [ "$CUR" != "$SHA" ]; then
               echo "Not mergeable or head moved (mergeable=$MERGEABLE). Exiting without merge."
+              gh workflow run next-issue.yml --repo "$REPO" --ref debug || true
               echo "::endgroup::"; continue
             fi
 
@@ -99,5 +115,8 @@ jobs:
             gh pr merge "$N" --repo "$REPO" --squash \
               --match-head-commit "$SHA" \
               --subject "$TITLE (#$N)"
+            sleep 15 # let GitHub close the linked issue
+            gh workflow run next-issue.yml --repo "$REPO" --ref debug || true
             echo "::endgroup::"
           done
+
