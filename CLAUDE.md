@@ -1,24 +1,35 @@
 # Instructions for Claude
 
-When you work on a GitHub issue:
-1. Make the changes on the branch the GitHub Action created for you and push it.
-2. Once the work is complete, open a pull request yourself with `gh pr create --base debug`, using a clear title and a body that contains `Closes #<issue number>`. If the work is unfinished, open it as a draft (`gh pr create --base debug --draft`) and only mark it ready when it is complete.
-3. Post the PR link in your issue comment.
+@BRIEF.md
 
-One branch and one PR per issue.
+`BRIEF.md` says what Clément wants. Read it before coding, and use it to settle anything the issue leaves open. Never edit it while working on an issue: it only changes when Clément asks for it directly in a chat, through the `grokteam` skill.
 
-## Pull request target
+## Working on an issue
 
-- A pull request must never target `main`. `main` is production, and only Clément promotes `debug` to `main`.
-- All issue work lands in `debug`.
+1. Read the issue and its comments. If it contradicts `BRIEF.md`, or a decision only Clément can make is missing, do not code: follow "When you are blocked".
+2. Make the changes on the branch the GitHub Action created for you. Stay within the scope of the issue.
+3. If `package.json` exists, run `npm run lint`, the tests and `npm run build`, and fix what fails.
+4. Push, then open the pull request yourself with `gh pr create --base debug`, with a clear title and a body that contains `Closes #<issue number>` and the choices you made.
+5. Post the PR link in your issue comment.
 
-## Auto-merge into debug
+One branch and one PR per issue. Keep the branch name the Action gave you (`claude/issue-<number>-<timestamp>`).
 
-- Your PRs into `debug` are squash-merged automatically as soon as all checks (including claude-review and Vercel) pass on the PR's head commit. Draft PRs are never auto-merged.
-- Because a green PR merges without human review, open a non-draft PR only when the work is complete and ready for staging.
-- If the work is unfinished or needs Clément's input, open the PR as a draft.
-- Nothing is auto-merged into `main`. Only Clément promotes `debug` to `main`, by hand.
+## When you are blocked
 
-## Branch naming
+- Nothing worth keeping yet: explain what is missing in a comment, then run `gh issue edit <number> --remove-label in-progress --add-label blocked`.
+- Partial work: push it and open the PR with `--draft`, saying what you need.
 
-- Branches are created by the GitHub Action as `claude/issue-<number>-<timestamp>`. Keep that name. Do not create or rename branches.
+You cannot modify `.github/workflows/`. If an issue needs it, give the exact change in a comment and mark the issue blocked.
+
+## Branches and merging
+
+- A pull request must never target `main`. `main` is production, and only Clément promotes `debug` to `main`, by hand.
+- A non-draft PR into `debug` squash-merges automatically without human review once `ci`, `claude-review`, and any deployment check (including Vercel) pass and no review comment is open. Draft PRs are never auto-merged.
+- Open a non-draft PR only when the work is complete. If the work is unfinished or needs Clément's input, open a `--draft` PR (`gh pr create --base debug --draft`) and mark it ready only when complete.
+
+## Code
+
+- When you scaffold the project, add `lint` and `build` scripts to `package.json` and commit the lockfile: CI relies on them.
+- Never commit secrets. List environment variables in `.env.example`, without values. The build must pass without the real ones.
+- Document commands and architecture decisions in `README.md` as they appear.
+
