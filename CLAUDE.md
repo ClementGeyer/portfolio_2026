@@ -14,7 +14,7 @@ One branch and one PR per issue.
 
 ## Auto-merge into debug
 
-- Your PRs into `debug` are squash-merged automatically as soon as all checks (including claude-review and Cloudflare Pages) pass on the PR's head commit. Draft PRs are never auto-merged.
+- Your PRs into `debug` are squash-merged automatically as soon as all checks (including claude-review and Vercel) pass on the PR's head commit. Draft PRs are never auto-merged.
 - Because a green PR merges without human review, open a non-draft PR only when the work is complete and ready for staging.
 - If the work is unfinished or needs Clément's input, open the PR as a draft.
 - Nothing is auto-merged into `main`. Only Clément promotes `debug` to `main`, by hand.

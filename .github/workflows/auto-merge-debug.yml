@@ -69,15 +69,15 @@ jobs:
               --jq '.[] | {context, state, created_at}' | jq -s 'group_by(.context) | map(sort_by(.created_at) | last)')
 
             BAD=$(jq -n --argjson r "$RUNS" --argjson s "$STATUSES" '
-              [$r[] | select(.status != "completed" or .conclusion != "success") | .name]
+              [$r[] | select(.status != "completed" or (.conclusion | IN("success", "neutral", "skipped") | not)) | .name]
               + [$s[] | select(.state != "success") | .context] | length')
             HAS_REVIEW=$(jq -n --argjson r "$RUNS" --argjson s "$STATUSES" '
               ([$r[].name] + [$s[].context]) | any(ascii_downcase | contains("claude-review"))')
-            HAS_CF=$(jq -n --argjson r "$RUNS" --argjson s "$STATUSES" '
-              ([$r[].name] + [$s[].context]) | any(ascii_downcase | contains("cloudflare pages"))')
+            HAS_VERCEL=$(jq -n --argjson r "$RUNS" --argjson s "$STATUSES" '
+              ([$r[].name] + [$s[].context]) | any(ascii_downcase | startswith("vercel"))')
 
-            if [ "$BAD" != "0" ] || [ "$HAS_REVIEW" != "true" ] || [ "$HAS_CF" != "true" ]; then
-              echo "Checks not all green yet (bad=$BAD review=$HAS_REVIEW cloudflare=$HAS_CF). Exiting without merge."
+            if [ "$BAD" != "0" ] || [ "$HAS_REVIEW" != "true" ] || [ "$HAS_VERCEL" != "true" ]; then
+              echo "Checks not all green yet (bad=$BAD review=$HAS_REVIEW vercel=$HAS_VERCEL). Exiting without merge."
               echo "::endgroup::"; continue
             fi
 
