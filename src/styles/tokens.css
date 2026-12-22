@@ -50,3 +50,26 @@
   --radius: 2px;
   --header-h: 3.5rem;
 }
+
+/* Theme: light is the default; data-theme="dark" is set before paint by src/app/themeScript.ts */
+:root {
+  color-scheme: light;
+  --header-bg: rgba(244, 239, 230, 0.92);
+  --flag-border: rgba(33, 30, 26, 0.15);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #1B1815;             /* warm espresso, not #000 */
+  --color-surface: #231F1B;
+  --color-band: #2C2722;
+  --color-ink: #EDE5D8;            /* warm off-white */
+  --color-muted: #B5AB9B;
+  --color-accent: #E08A66;         /* terracotta lifted for dark contrast */
+  --color-accent-hover: #EBA07F;
+  --color-on-accent: #1B1815;      /* dark text on accent buttons */
+  --color-rule: #3D362F;
+  --color-control-border: #8C8170;
+  --color-status: #6DBF8A;
+  --header-bg: rgba(27, 24, 21, 0.92);
+  --flag-border: rgba(237, 229, 216, 0.2);
+}
