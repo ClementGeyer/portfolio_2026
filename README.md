@@ -6,7 +6,7 @@ One-page freelance portfolio for Clément Geyer, solo freelance web developer wo
 The site is built by Claude Code from issue-driven instructions. Each GitHub issue describes one piece of work with acceptance criteria; implement issues one at a time.
 
 ## Stack
-Next.js 15 (App Router, TypeScript, React 19) with `output: "export"` for Vercel. Plain CSS (`src/styles/tokens.css`, `globals.css`), self-hosted fonts from `fonts/` via `next/font/local`. Node 20 (`.nvmrc`).
+Next.js 15 (App Router, TypeScript, React 19) with `output: "export"` for Vercel. Plain CSS (`src/styles/tokens.css`, `globals.css`), self-hosted fonts from `fonts/` via `next/font/local`. Node 22 (`.nvmrc`).
 
 ## Local commands
 
@@ -15,7 +15,13 @@ npm install
 npm run dev     # dev server at http://localhost:3000
 npm run build   # static export in out/
 npm start       # serve out/ locally (npx serve out)
+npm run lint    # ESLint
+npm test        # unit tests, single run (Vitest)
 ```
+
+## Tests
+
+Unit tests live in `tests/` and run with Vitest (`vitest.config.mts`, `@` alias to `src/`). They cover the EN/FR content, the page metadata and the theme script.
 
 ## Deploying to Vercel
 
@@ -24,7 +30,7 @@ npm start       # serve out/ locally (npx serve out)
 | Framework preset | Next.js |
 | Build command | `npm run build` |
 | Output directory | `out` |
-| Node.js version | 20.x |
+| Node.js version | 22.x |
 | `NEXT_PUBLIC_SITE_URL` (optional) | Canonical site URL; defaults to `https://clementgeyer.com` |
 
 `main` is production; work lands in `debug` first and is promoted to `main` by hand. Static SEO assets (`robots.txt`, `sitemap.xml`, `favicon.svg`, `apple-touch-icon.png`, `og.png`) live in `public/` and are copied to `out/`.
