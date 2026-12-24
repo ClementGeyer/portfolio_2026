@@ -8,7 +8,7 @@ One-page bilingual (English and French) freelance portfolio for Clément Geyer, 
 
 ## Stack
 
-Next.js 15 (`^15.5.0`, App Router, `output: "export"`, `trailingSlash: true`, `images: { unoptimized: true }`, `experimental.globalNotFound: true`), React 19, TypeScript 5, ESLint 9 (`eslint-config-next`), plain CSS (`src/styles/tokens.css`, `globals.css`), self-hosted fonts via `next/font/local`, Node.js 20 (`.nvmrc`), hosted on Vercel (`npm run build`, output `out`, `NEXT_PUBLIC_SITE_URL` defaulting to `https://clementgeyer.com`).
+Next.js 15 (`^15.5.0`, App Router, `output: "export"`, `trailingSlash: true`, `images: { unoptimized: true }`, `experimental.globalNotFound: true`), React 19, TypeScript 5, ESLint 9 (`eslint-config-next`), plain CSS (`src/styles/tokens.css`, `globals.css`), self-hosted fonts via `next/font/local`, Node.js 22 (`.nvmrc`), hosted on Vercel (`npm run build`, output `out`, `NEXT_PUBLIC_SITE_URL` defaulting to `https://clementgeyer.com`).
 
 ## Current priorities, in order
 
