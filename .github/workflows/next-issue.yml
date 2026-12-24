@@ -12,7 +12,7 @@ permissions:
   contents: read
   issues: write
   pull-requests: read
-  actions: read
+  actions: write # reruns a failed review, starts the auto-merge
   checks: read
   statuses: read
 
@@ -33,4 +33,3 @@ jobs:
           GH_REPO: ${{ github.repository }}
           # Personal token: comments made with the default token would not start Claude.
           BOT_PAT: ${{ secrets.BOT_PAT }}
-

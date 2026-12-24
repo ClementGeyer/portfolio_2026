@@ -4,6 +4,7 @@ set -euo pipefail
 
 MAX_RETRIES=3
 WAIT_MINUTES=60
+MAX_REVIEW_ATTEMPTS=20
 START='<!-- next-issue:start -->'
 RETRY='<!-- next-issue:retry -->'
 OUTAGE='<!-- next-issue:outage -->'
@@ -21,6 +22,46 @@ block() {
 trusted_comments() {
   gh api --paginate "repos/$GH_REPO/issues/$1/comments?per_page=100" \
     --jq '.[] | select(.author_association | IN("OWNER","MEMBER","COLLABORATOR")) | {body, at: .created_at}' | jq -s .
+}
+
+# A review that crashed (usually a usage limit) only runs again on a new push, so rerun it here.
+# Returns 0 when there is nothing else to do for this PR now.
+recover_review() {
+  local n=$1 pr=$2 info failed runs review id attempt age
+  info=$(gh pr view "$pr" --json headRefOid,mergeable,statusCheckRollup) || exit 1
+  if [ "$(jq -r .mergeable <<<"$info")" = CONFLICTING ]; then return 1; fi
+  failed=$(jq -r '[.statusCheckRollup[] | {name: (.name // .context), result: (.conclusion // .state)}
+    | select(.name != "auto-merge" and (.result | IN("SUCCESS", "NEUTRAL", "SKIPPED") | not)) | .name] | unique | join(",")' <<<"$info")
+  runs=$(gh run list --workflow claude-code-review.yml --commit "$(jq -r .headRefOid <<<"$info")" --limit 20 \
+    --json databaseId,attempt,conclusion,updatedAt) || exit 1
+
+  if [ "$failed" = claude-review ]; then
+    review=$(jq -c '[.[] | select(.conclusion | IN("success", "neutral", "skipped") | not)] | max_by(.updatedAt) // empty' <<<"$runs")
+  elif [ -z "$failed" ]; then
+    review=$(jq -c '[.[] | select(.attempt > 1 and .conclusion == "success")] | max_by(.updatedAt) // empty' <<<"$runs")
+  else
+    return 1
+  fi
+  [ -n "$review" ] || return 1
+  id=$(jq -r .databaseId <<<"$review")
+  attempt=$(jq -r .attempt <<<"$review")
+  age=$(( ($(date -u +%s) - $(date -u -d "$(jq -r .updatedAt <<<"$review")" +%s)) / 60 ))
+
+  if [ -z "$failed" ]; then
+    # GitHub may not start the auto-merge after a rerun made by a workflow. Try once; it calls us back if it cannot merge.
+    if [ "${GITHUB_EVENT_NAME:-}" = workflow_dispatch ] || [ "$age" -ge 360 ]; then return 1; fi
+    gh workflow run auto-merge-debug.yml --ref debug -f pr="$pr" >/dev/null || return 1
+    echo "#$n: review passed after a rerun, auto-merge started on PR #$pr."
+    return 0
+  fi
+  if [ "$age" -lt "$WAIT_MINUTES" ]; then echo "#$n: the review of PR #$pr failed, waiting before a rerun."; return 0; fi
+  if [ "$attempt" -ge "$MAX_REVIEW_ATTEMPTS" ]; then
+    block "$n" "The review of PR #$pr failed $attempt times. Check the Claude usage limit and CLAUDE_CODE_OAUTH_TOKEN."
+    BUSY=0
+    return 0
+  fi
+  gh run rerun "$id" >/dev/null || return 1
+  echo "#$n: review of PR #$pr rerun (attempt $((attempt + 1)))."
 }
 
 # Sets BUSY=1 while the issue still occupies the queue.
@@ -74,6 +115,7 @@ follow_up() {
         | select(startswith("0001") | not) | select((now - fromdateiso8601) < 300)] | length')
       if [ "$recent" != 0 ]; then echo "#$n: PR #$pr was just checked, waiting."; return 0; fi
     fi
+    if recover_review "$n" "$pr"; then return 0; fi
   elif [ "$minutes" -lt "$WAIT_MINUTES" ]; then
     echo "#$n: started $minutes min ago, waiting."; return 0
   fi
@@ -114,4 +156,3 @@ if ! say_as_owner "$next" "@claude implement this issue, following CLAUDE.md. $S
   echo "::error::Could not comment: check that BOT_PAT is valid."; exit 1
 fi
 echo "#$next handed to Claude."
-

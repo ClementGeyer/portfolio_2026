@@ -10,6 +10,11 @@ on:
   workflow_run:
     workflows: ["Claude Code Review", "CI"]
     types: [completed]
+  workflow_dispatch: # called by next-issue.sh once a rerun review has passed
+    inputs:
+      pr:
+        description: Pull request number
+        required: true
 
 permissions:
   contents: write
@@ -19,7 +24,7 @@ permissions:
   actions: write # starts the next issue after a merge
 
 concurrency:
-  group: auto-merge-${{ github.event.pull_request.head.sha || github.event.check_suite.head_sha || github.event.workflow_run.head_sha || github.event.sha }}
+  group: auto-merge-${{ github.event.pull_request.head.sha || github.event.check_suite.head_sha || github.event.workflow_run.head_sha || github.event.sha || inputs.pr }}
   cancel-in-progress: false
 
 jobs:
@@ -31,14 +36,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
-          EVENT_NAME: ${{ github.event_name }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
           EVENT_SHA: ${{ github.event.check_suite.head_sha || github.event.workflow_run.head_sha || github.event.sha }}
           SELF_CHECK: auto-merge
         run: |
           set -euo pipefail
 
-          if [ "$EVENT_NAME" = "pull_request" ]; then
+          if [ -n "$PR_NUMBER" ]; then
             PRS="$PR_NUMBER"
           else
             PRS=$(gh api "repos/$REPO/commits/$EVENT_SHA/pulls" --jq '.[].number')
@@ -119,4 +123,3 @@ jobs:
             gh workflow run next-issue.yml --repo "$REPO" --ref debug || true
             echo "::endgroup::"
           done
-
