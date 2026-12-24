@@ -15,7 +15,19 @@ npm install
 npm run dev     # dev server at http://localhost:3000
 npm run build   # static export in out/
 npm start       # serve out/ locally (npx serve out)
+npm run lint    # ESLint
+npm test        # unit tests, single run (Vitest)
 ```
+
+## Tests
+
+Unit tests live in `tests/` and run with Vitest (`vitest.config.mts`, `@` alias to `src/`). They cover the EN/FR content, the page metadata and the theme script.
+
+Vitest 5 does not officially support Node 20 (it asks for `^22.12.0 || ^24.0.0 || >=26.0.0`). On Node 20:
+
+- `npm ci` and `npm install` work, with an `EBADENGINE` warning. `@types/node` must stay on 22 or later, otherwise they fail.
+- A failing run exits with an error and names the failing tests, but Vitest crashes (`Map.groupBy is not a function`) before printing the reason. To see it, run `npx node@22 node_modules/vitest/vitest.mjs run`.
+- If npm 10 crashes with `Cannot read properties of null (reading 'edgesOut')` while changing Vitest, run that install with `npx npm@11 install`.
 
 ## Deploying to Vercel
 
