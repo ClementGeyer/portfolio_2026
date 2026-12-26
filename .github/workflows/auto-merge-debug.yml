@@ -117,7 +117,7 @@ jobs:
             fi
 
             # Squash only; PR title kept as the squash title so "Closes #N" in the body still closes the issue.
-            gh pr merge "$N" --repo "$REPO" --squash \
+            gh pr merge "$N" --repo "$REPO" --squash --delete-branch \
               --match-head-commit "$SHA" \
               --subject "$TITLE (#$N)"
             sleep 15 # let GitHub close the linked issue
