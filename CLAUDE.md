@@ -24,7 +24,7 @@ Read the ones that apply to the task before coding:
 2. Make the changes on the branch the GitHub Action created for you. Stay within the scope of the issue.
 3. Add or update tests for the behavior you change.
 4. If `package.json` exists, run `npm run lint`, the tests and `npm run build`, and fix what fails.
-5. Push, then open the pull request yourself with `gh pr create --base debug`, with a clear title and a body that contains `Closes #<issue number>` and the choices you made.
+5. Push, then always open the pull request yourself with `gh pr create --base debug` before finishing (clear title, body containing `Closes #<issue number>` and the choices you made) — never stop at a `quick_pull` / `Create PR` link.
 6. Post the PR link in your issue comment.
 
 One branch and one PR per issue. Keep the branch name the Action gave you (`claude/issue-<number>-<timestamp>`).
@@ -49,3 +49,9 @@ You cannot modify `.github/workflows/`. If an issue needs it, give the exact cha
 - When you scaffold the project, add `lint`, `test` and `build` scripts to `package.json` and commit the lockfile: CI fails if one is missing. `test` must run once and exit, with at least one real test.
 - Never commit secrets. List environment variables in `.env.example`, without values. The build must pass without the real ones.
 - Document commands in `README.md`, and structure, technical decisions and pitfalls in `docs/ARCHITECTURE.md`, as they appear.
+
+## Security & testing standards
+
+- Validate external and API inputs with Zod or a strict schema, and return safe errors that do not leak internals.
+- Keep secrets server-only: never expose them through `NEXT_PUBLIC_` variables and never commit a `.env` file.
+- Add behavioral tests for the happy path and for edge or error cases, and make `lint`, `test`, and `build` pass.
