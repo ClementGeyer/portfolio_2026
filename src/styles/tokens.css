@@ -1,7 +1,8 @@
-/* Design tokens, ported from the legacy styles.css. --font-display / --font-body are
-   composed from the next/font/local variables defined in src/app/fonts.ts. */
+/* Design tokens of the approved v1 redesign (issue #74). Light only: there is no dark theme.
+   The font stacks are composed from the next/font/local variables defined in src/app/fonts.ts. */
 :root {
-  /* Color: warm paper, ink, one terracotta accent */
+  color-scheme: light;
+
   --color-bg: #F4EFE6;
   --color-surface: #FBF8F2;
   --color-band: #EAE2D3;
@@ -14,72 +15,11 @@
   --color-control-border: #857A68;
   --color-status: #2F7D4F;
 
-  /* Type */
-  --font-display: var(--font-newsreader-latin), var(--font-newsreader-latin-ext), "Iowan Old Style", Georgia, "Times New Roman", serif;
-  --font-body: var(--font-source-latin), var(--font-source-latin-ext), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --weight-regular: 400;
-  --weight-semibold: 600;
+  --font-display: var(--font-newsreader-latin), var(--font-newsreader-latin-ext), "Iowan Old Style", Georgia, serif;
+  --font-body: var(--font-source-latin), var(--font-source-latin-ext), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-latin), var(--font-jetbrains-latin-ext), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --text-xs: 0.875rem;
-  --text-sm: 1rem;
-  --text-base: 1.0625rem;
-  --text-lg: 1.25rem;
-  --text-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
-  --text-h2: clamp(1.875rem, 1.5rem + 1.4vw, 2.5rem);
-  --text-h1: clamp(2.375rem, 1.6rem + 3.2vw, 4.25rem);
-
-  --leading-tight: 1.08;
-  --leading-heading: 1.2;
-  --leading-body: 1.6;
-
-  /* Spacing: 4px base */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4.5rem;
-  --space-9: 7rem;
-
-  /* Layout */
-  --measure: 64ch;
-  --container: 76rem;
-  --gutter: 1.25rem;
-  --radius: 2px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --header-h: 3.5rem;
-
-  /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Theme: light is the default; data-theme="dark" is set before paint by src/app/themeScript.ts */
-:root {
-  color-scheme: light;
-  --header-bg: rgba(244, 239, 230, 0.92);
-  --header-bg-scrolled: rgba(244, 239, 230, 0.96);
-  --color-accent-subtle: rgba(156, 61, 30, 0.08);
-  --flag-border: rgba(33, 30, 26, 0.15);
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --color-bg: #1B1815;             /* warm espresso, not #000 */
-  --color-surface: #231F1B;
-  --color-band: #2C2722;
-  --color-ink: #EDE5D8;            /* warm off-white */
-  --color-muted: #B5AB9B;
-  --color-accent: #E08A66;         /* terracotta lifted for dark contrast */
-  --color-accent-hover: #EBA07F;
-  --color-on-accent: #1B1815;      /* dark text on accent buttons */
-  --color-rule: #3D362F;
-  --color-control-border: #8C8170;
-  --color-status: #6DBF8A;
-  --header-bg: rgba(27, 24, 21, 0.92);
-  --header-bg-scrolled: rgba(27, 24, 21, 0.96);
-  --color-accent-subtle: rgba(224, 138, 102, 0.12);
-  --flag-border: rgba(237, 229, 216, 0.2);
+  --container: 1180px;
+  --gutter: 32px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }

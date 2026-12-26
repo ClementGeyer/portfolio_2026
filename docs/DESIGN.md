@@ -18,4 +18,6 @@ TBD
 
 <!-- Claude adds here the shared components it creates, with their path. -->
 
-- TBD
+- `src/components/SectionHead.tsx`: heading row of a section (numbered eyebrow, title, note).
+- `src/components/ExternalLink.tsx`: link that opens in a new tab. Hides the "↗" from screen readers and tells them about the new tab.
+- `src/components/LangSwitcher.tsx`: segmented EN / FR control.
