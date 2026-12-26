@@ -4,9 +4,10 @@ import { ExternalArrow } from "./icons";
 
 type Work = SiteContent["work"];
 
-function CaseCard({ k, w, concept = false }: { k: CaseStudy; w: Work; concept?: boolean }) {
-  const Title = concept ? "h4" : "h3";
-  const Label = concept ? "h5" : "h4";
+/** `grouped`: the card sits under an h3 group title, so its headings go one level down. */
+function CaseCard({ k, w, grouped = false }: { k: CaseStudy; w: Work; grouped?: boolean }) {
+  const Title = grouped ? "h4" : "h3";
+  const Label = grouped ? "h5" : "h4";
   return (
     <article className="case case-card">
       {k.image && (
@@ -70,7 +71,14 @@ export default function SelectedWork({ c }: { c: SiteContent }) {
       <p className="work-group-note">{w.conceptNote}</p>
       <div className="case-grid">
         {w.concepts.map((k) => (
-          <CaseCard key={k.title} k={k} w={w} concept />
+          <CaseCard key={k.title} k={k} w={w} grouped />
+        ))}
+      </div>
+      <h3 className="work-group-title">{w.personalTitle}</h3>
+      <p className="work-group-note">{w.personalNote}</p>
+      <div className="case-grid">
+        {w.personals.map((k) => (
+          <CaseCard key={k.title} k={k} w={w} grouped />
         ))}
       </div>
       <p className="case-more">{w.more}</p>
