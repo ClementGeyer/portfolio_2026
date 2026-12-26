@@ -63,6 +63,9 @@ export interface SiteContent {
     conceptTitle: string;
     conceptNote: string;
     concepts: CaseStudy[];
+    personalTitle: string;
+    personalNote: string;
+    personals: CaseStudy[];
     more: string;
     ctaLine: string;
     cta: string;

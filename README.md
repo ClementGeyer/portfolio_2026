@@ -52,6 +52,10 @@ HTTP security headers are set in `vercel.json`, because a static export ignores 
 
 `image` and `links.live` / `links.github` are all optional; omitted ones are not rendered. Keep the EN and FR entries in sync.
 
+Cards go in one of three lists under `work`: `cases` (client work), `concepts` (fictional brands) or `personals` (Clément's own tools).
+
+`agentdock.webp` is a static rendering with sample repos, not a capture of the app. Replace it, same name and size (1440×900 WebP), when a real capture is available.
+
 ## Goals
 - Clear one-page structure that converts visitors into client inquiries
 - Copy in English and French
