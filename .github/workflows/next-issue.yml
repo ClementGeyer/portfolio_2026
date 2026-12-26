@@ -22,7 +22,14 @@ concurrency:
 
 jobs:
   next:
-    if: github.event_name != 'issues' || github.event.label.name == 'ready' || github.event.label.name == 'blocked'
+    if: |
+      (
+        github.event_name == 'schedule' ||
+        github.actor == github.repository_owner ||
+        github.actor == 'github-actions[bot]'
+      ) && (
+        github.event_name != 'issues' || github.event.label.name == 'ready' || github.event.label.name == 'blocked'
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
