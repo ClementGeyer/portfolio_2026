@@ -21,7 +21,7 @@ npm test        # unit tests, single run (Vitest)
 
 ## Tests
 
-Unit tests live in `tests/` and run with Vitest (`vitest.config.mts`, `@` alias to `src/`). They cover the EN/FR content, the page metadata, the theme script and the security headers.
+Unit tests live in `tests/` and run with Vitest (`vitest.config.mts`, `@` alias to `src/`). They cover the EN/FR content, the rendered home pages, the copy button, the page metadata and the security headers.
 
 ## Deploying to Vercel
 
@@ -37,24 +37,11 @@ Unit tests live in `tests/` and run with Vitest (`vitest.config.mts`, `@` alias 
 
 HTTP security headers are set in `vercel.json`, because a static export ignores headers from `next.config.ts`. `npm start` does not send them.
 
-## Adding project screenshots and links
+## Editing the content
 
-1. Drop the image in `public/projects/` (e.g. `public/projects/my-project.png`, about 16:10, optimised).
-2. Add or edit the case study in both `src/content/en.ts` and `src/content/fr.ts`:
-
-```ts
-{
-  // ...label, title, problem, built, result, stack
-  image: { src: "/projects/my-project.png", alt: "Describe the screenshot" },
-  links: { live: "https://example.com", github: "https://github.com/user/repo" },
-}
-```
-
-`image` and `links.live` / `links.github` are all optional; omitted ones are not rendered. Keep the EN and FR entries in sync.
-
-Cards go in one of three lists under `work`: `cases` (client work), `concepts` (fictional brands) or `personals` (Clément's own tools).
-
-`agentdock.webp` is a static rendering with sample repos, not a capture of the app. Replace it, same name and size (1440×900 WebP), when a real capture is available.
+- Translated texts: `src/content/en.ts` and `src/content/fr.ts`. Change both; the tests fail if an entry exists in only one language.
+- Email, profile links, agentdock links and concept site links: `src/content/shared.ts`, used by both languages.
+- A new concept project needs its brand in `shared.ts`, its texts in both languages and its preview colors in `globals.css` (`.plate-preview.<theme>`).
 
 ## Goals
 - Clear one-page structure that converts visitors into client inquiries

@@ -1,18 +1,18 @@
+import { EMAIL, PROFILES } from "@/content/shared";
 import type { SiteContent } from "@/content/types";
-import LangSwitcher from "./LangSwitcher";
+import ExternalLink from "./ExternalLink";
 
 export default function SiteFooter({ c }: { c: SiteContent }) {
   return (
-    <footer className="foot">
-      <div className="foot-inner">
-        <p className="foot-mail"><a href={`mailto:${c.contact.email}`}>{c.contact.email}</a></p>
-        <ul className="foot-links">
-          {c.contact.links.map((l) => (
-            <li key={l.href}><a href={l.href}>{l.label}</a></li>
+    <footer className="site-footer">
+      <div className="container footer-inner">
+        <span>{c.footer.copy}</span>
+        <div className="footer-links">
+          <a href={`mailto:${EMAIL}`}>Email</a>
+          {PROFILES.map((l) => (
+            <ExternalLink key={l.href} href={l.href} label={l.label} newTabLabel={c.newTabLabel} />
           ))}
-        </ul>
-        <LangSwitcher c={c} />
-        <p className="foot-copy">{c.footer.copy}</p>
+        </div>
       </div>
     </footer>
   );
