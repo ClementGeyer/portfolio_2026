@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { en } from "@/content/en";
 import { fr } from "@/content/fr";
-import { AGENTDOCK, EMAIL, PROFILES } from "@/content/shared";
+import { AGENTDOCK, EMAIL, PROFILES, X, X_HANDLE } from "@/content/shared";
 
 /** Lists every leaf of a content object as [path, value], e.g. ["work.cases.0.title", "…"]. */
 function leaves(value: unknown, path = ""): [string, unknown][] {
@@ -72,5 +72,11 @@ describe("contact details", () => {
     expect(EMAIL).toBe("cge.devpro@gmail.com");
     expect(PROFILES.map((p) => p.label)).toEqual(["GitHub", "X", "LinkedIn", "Malt"]);
     expect(PROFILES.every((p) => p.href.startsWith("https://"))).toBe(true);
+  });
+
+  it("uses the current X handle, in the text and in the link", () => {
+    expect(X_HANDLE).toBe("@clem_cc0");
+    expect(X.href).toBe("https://x.com/clem_cc0");
+    expect(PROFILES).toContain(X);
   });
 });

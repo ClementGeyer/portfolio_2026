@@ -86,4 +86,10 @@ describe.each(pages)("home page ($locale)", ({ locale, c, html }) => {
   it("offers the email address as a link in the hero, the contact band and the footer", () => {
     expect(linksTo(html, `mailto:${EMAIL}`)).toHaveLength(3);
   });
+
+  it("shows the X handle in the hero and links to the same X profile everywhere", () => {
+    expect(text(html)).toContain("X @clem_cc0 ↗");
+    // Hero link, hero profiles row, contact band and footer.
+    expect(matches(html, /href="(https:\/\/(?:x|twitter)\.com\/[^"]*)"/g)).toEqual(Array(4).fill("https://x.com/clem_cc0"));
+  });
 });
