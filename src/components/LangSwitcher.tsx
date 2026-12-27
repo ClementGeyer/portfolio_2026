@@ -1,51 +1,29 @@
 "use client";
 
-import type { SiteContent } from "@/content/types";
+import type { Locale } from "@/content/types";
 
-function UkFlag() {
-  return (
-    <svg className="flag" width="16" height="11" viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <rect width="60" height="30" fill="#012169" />
-      <path d="M0,0 60,30 M60,0 0,30" stroke="#fff" strokeWidth="6" />
-      <path d="M0,0 60,30 M60,0 0,30" stroke="#C8102E" strokeWidth="4" />
-      <path d="M30,0v30M0,15h60" stroke="#fff" strokeWidth="10" />
-      <path d="M30,0v30M0,15h60" stroke="#C8102E" strokeWidth="6" />
-    </svg>
-  );
-}
+const LANGUAGES: { locale: Locale; href: string; label: string }[] = [
+  { locale: "en", href: "/", label: "EN" },
+  { locale: "fr", href: "/fr/", label: "FR" },
+];
 
-function FrFlag() {
-  return (
-    <svg className="flag" width="16" height="11" viewBox="0 0 3 2" aria-hidden="true" focusable="false">
-      <rect width="1" height="2" fill="#0055A4" />
-      <rect x="1" width="1" height="2" fill="#fff" />
-      <rect x="2" width="1" height="2" fill="#EF4135" />
-    </svg>
-  );
-}
-
-/** EN / FR switch with inline SVG flags. Keeps the current #hash when navigating between languages. */
-export default function LangSwitcher({ c }: { c: SiteContent }) {
-  const en = c.locale === "en";
+/** Segmented EN / FR control. The other language is a link to its own page and keeps the current #hash. */
+export default function LangSwitcher({ current, label }: { current?: Locale; label: string }) {
   const keepHash = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const hash = window.location.hash;
-    if (!hash || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    const { hash } = window.location;
+    if (!hash || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
-    window.location.assign(e.currentTarget.getAttribute("href")!.split("#")[0] + hash);
+    window.location.assign(e.currentTarget.getAttribute("href") + hash);
   };
   return (
-    <span className="lang" role="group" aria-label={c.nav.langLabel}>
-      {en ? (
-        <span aria-current="true"><UkFlag />EN</span>
-      ) : (
-        <a href="/" hrefLang="en" lang="en" data-lang-switch onClick={keepHash}><UkFlag />EN</a>
+    <div className="lang-toggle" role="group" aria-label={label}>
+      {LANGUAGES.map((l) =>
+        l.locale === current ? (
+          <span key={l.locale} className="lang-btn active" aria-current="true">{l.label}</span>
+        ) : (
+          <a key={l.locale} className="lang-btn" href={l.href} hrefLang={l.locale} lang={l.locale} onClick={keepHash}>{l.label}</a>
+        ),
       )}
-      <span className="lang-sep" aria-hidden="true">/</span>
-      {en ? (
-        <a href="/fr/" hrefLang="fr" lang="fr" data-lang-switch onClick={keepHash}><FrFlag />FR</a>
-      ) : (
-        <span aria-current="true"><FrFlag />FR</span>
-      )}
-    </span>
+    </div>
   );
 }
