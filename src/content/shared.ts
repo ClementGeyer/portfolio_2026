@@ -7,8 +7,8 @@ export const BRAND = { name: "Clément Geyer", tag: "FR · CET" };
 export const EMAIL = "cge.devpro@gmail.com";
 
 export const GITHUB: NavLink = { href: "https://github.com/ClementGeyer", label: "GitHub" };
-export const X: NavLink = { href: "https://x.com/cge_dev", label: "X" };
-export const X_HANDLE = "@cge_dev";
+export const X: NavLink = { href: "https://x.com/clem_cc0", label: "X" };
+export const X_HANDLE = "@clem_cc0";
 
 export const PROFILES: NavLink[] = [
   GITHUB,
