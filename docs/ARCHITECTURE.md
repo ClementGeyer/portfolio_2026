@@ -37,6 +37,7 @@ None. The site is fully static and loads nothing from other domains.
 - **The concept previews and the agentdock tray are drawn in CSS**, not screenshots. The tray is exposed to screen readers as one labelled image, because its rows are sample data.
 - **Security headers live in `vercel.json`**, for all routes. `output: "export"` ignores `headers()` in `next.config.ts`. `tests/vercelConfig.test.ts` checks them.
 - **No Content-Security-Policy.** Next.js writes many inline scripts into each exported page, and their content changes with each build. Fixed hashes in `vercel.json` would break hydration, and nonces need a server.
+- **`public/favicon.ico` is a copy of `favicon.svg`** at 16, 32 and 48px, for clients that request `/favicon.ico` without reading the page. It is not listed in the `icons` metadata, so browsers keep using the SVG. If `favicon.svg` changes, regenerate it as uncompressed 32-bit bitmaps, the format `tests/favicon.test.ts` reads. `sharp`, installed with Next.js, can rasterize the SVG but cannot write `.ico` files.
 - **`postcss` is forced to `>=8.5.23`** with npm `overrides`, because Next.js 15 depends on 8.4.31, which has known vulnerabilities. Remove the override once Next.js depends on a fixed version.
 - **`npm run lint` runs `eslint .`**, because `next lint` is removed in Next.js 16.
 
