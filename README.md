@@ -21,7 +21,7 @@ npm test        # unit tests, single run (Vitest)
 
 ## Tests
 
-Unit tests live in `tests/` and run with Vitest (`vitest.config.mts`, `@` alias to `src/`). They cover the EN/FR content, the rendered home pages, the copy button, the page metadata and the security headers.
+Unit tests live in `tests/` and run with Vitest (`vitest.config.mts`, `@` alias to `src/`). They cover the EN/FR content, the rendered home pages, the copy button, the page metadata, the favicon and the security headers.
 
 ## Deploying to Vercel
 
@@ -33,7 +33,7 @@ Unit tests live in `tests/` and run with Vitest (`vitest.config.mts`, `@` alias 
 | Node.js version | 22.x |
 | `NEXT_PUBLIC_SITE_URL` (optional) | Canonical site URL; defaults to `https://clementgeyer.com` |
 
-`main` is production; work lands in `debug` first and is promoted to `main` by hand. Static SEO assets (`robots.txt`, `sitemap.xml`, `favicon.svg`, `apple-touch-icon.png`, `og.png`) live in `public/` and are copied to `out/`.
+`main` is production; work lands in `debug` first and is promoted to `main` by hand. Static SEO assets (`robots.txt`, `sitemap.xml`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `og.png`) live in `public/` and are copied to `out/`.
 
 HTTP security headers are set in `vercel.json`, because a static export ignores headers from `next.config.ts`. `npm start` does not send them.
 
