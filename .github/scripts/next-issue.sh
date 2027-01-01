@@ -108,6 +108,16 @@ follow_up() {
       | select((.name // "") != "auto-merge")
       | select((.status != null and .status != "COMPLETED") or .state == "PENDING")] | length')
     if [ "$pending" != 0 ]; then echo "#$n: checks are running on PR #$pr."; return 0; fi
+    # Green checks but a missing gate label: the PR waits for samwise's review and Phil's QA.
+    # Stay busy and do nothing (no @claude ping, no retry, no blocked label).
+    GATE=$(gh pr view "$pr" --json labels,mergeable,statusCheckRollup)
+    GATE_FAILED=$(jq -r '[.statusCheckRollup[] | {name: (.name // .context), result: (.conclusion // .state)}
+      | select(.name != "auto-merge" and (.result | IN("SUCCESS", "NEUTRAL", "SKIPPED") | not))] | length' <<<"$GATE")
+    GATE_OK=$(jq -r '[.labels[].name] | (index("samwise-approved") != null) and (index("qa-passed") != null)' <<<"$GATE")
+    if [ "$GATE_FAILED" = 0 ] && [ "$GATE_OK" != "true" ] && [ "$(jq -r .mergeable <<<"$GATE")" != CONFLICTING ]; then
+      echo "#$n: PR #$pr is green and waiting for the review/QA gates (samwise-approved, qa-passed)."
+      return 0
+    fi
     if [ "$run" = none ] && [ "$minutes" -lt 5 ]; then return 0; fi
     # The auto-merge workflow calls us once it has given up; otherwise leave it time to merge.
     if [ "${GITHUB_EVENT_NAME:-}" != workflow_dispatch ]; then
