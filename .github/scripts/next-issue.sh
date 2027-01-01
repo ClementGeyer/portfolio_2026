@@ -113,9 +113,25 @@ follow_up() {
     GATE=$(gh pr view "$pr" --json labels,mergeable,statusCheckRollup)
     GATE_FAILED=$(jq -r '[.statusCheckRollup[] | {name: (.name // .context), result: (.conclusion // .state)}
       | select(.name != "auto-merge" and (.result | IN("SUCCESS", "NEUTRAL", "SKIPPED") | not))] | length' <<<"$GATE")
-    GATE_OK=$(jq -r '[.labels[].name] | (index("samwise-approved") != null) and (index("qa-passed") != null)' <<<"$GATE")
+    GATE_OK=$(jq -r '[.labels[].name] | (index("sam-approve") != null) and (index("qa-passed") != null)' <<<"$GATE")
+    # A gate label last added before the current head was pushed is stale and counts as missing.
+    if [ "$GATE_OK" = "true" ]; then
+      GATE_SHA=$(gh pr view "$pr" --json headRefOid --jq .headRefOid)
+      GATE_PUSHED=$(gh api --paginate "repos/$GH_REPO/commits/$GATE_SHA/check-suites?per_page=100" \
+        --jq '.check_suites[].created_at' | jq -R -s '[split("\n")[] | select(. != "")] | min // ""' | jq -r .)
+      GATE_TL=$(gh api --paginate "repos/$GH_REPO/issues/$pr/timeline?per_page=100" \
+        --jq '.[] | {event, created_at, sha, commit_id, label: (.label.name // null), cdate: (.committer.date // null)}' | jq -s .)
+      GATE_PUSHED=$(jq -r -n --arg p "$GATE_PUSHED" --arg sha "$GATE_SHA" --argjson t "$GATE_TL" '
+        ([$t[] | select(.event == "committed" and .sha == $sha) | .cdate]
+         + [$t[] | select(.event == "head_ref_force_pushed" and .commit_id == $sha) | .created_at]
+         + [$p | select(. != "")]) | map(select(. != null)) | max // ""')
+      for l in sam-approve qa-passed; do
+        at=$(jq -r --arg l "$l" '[.[] | select(.event == "labeled" and .label == $l) | .created_at] | max // ""' <<<"$GATE_TL")
+        if [ -z "$GATE_PUSHED" ] || [ -z "$at" ] || [[ ! "$at" > "$GATE_PUSHED" ]]; then GATE_OK=false; fi
+      done
+    fi
     if [ "$GATE_FAILED" = 0 ] && [ "$GATE_OK" != "true" ] && [ "$(jq -r .mergeable <<<"$GATE")" != CONFLICTING ]; then
-      echo "#$n: PR #$pr is green and waiting for the review/QA gates (samwise-approved, qa-passed)."
+      echo "#$n: PR #$pr is green and waiting for the review/QA gates (sam-approve, qa-passed)."
       return 0
     fi
     if [ "$run" = none ] && [ "$minutes" -lt 5 ]; then return 0; fi
