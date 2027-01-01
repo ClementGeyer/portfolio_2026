@@ -19,7 +19,6 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  issues: write # removes the gate labels from a PR after a new push
   checks: read
   statuses: read
   actions: write # starts the next issue after a merge
@@ -45,6 +44,20 @@ jobs:
         run: |
           set -euo pipefail
 
+          # Removes a gate label from the PR. A missing label (404) is fine; any other failure stops the job.
+          remove_gate_label() {
+            local out
+            if out=$(gh api -X DELETE "repos/$REPO/issues/$N/labels/$1" 2>&1 >/dev/null); then
+              return 0
+            fi
+            if grep -q "HTTP 404" <<<"$out"; then
+              return 0
+            fi
+            echo "::error::Could not remove label $1 from PR #$N: $out"
+            exit 1
+          }
+
+
           if [ -n "$PR_NUMBER" ]; then
             PRS="$PR_NUMBER"
           else
@@ -68,8 +81,8 @@ jobs:
 
             # A new push invalidates the review and QA gates recorded on the previous head.
             if [ "$EVENT_ACTION" = "synchronize" ]; then
-              for L in samwise-approved qa-passed; do
-                gh api -X DELETE "repos/$REPO/issues/$N/labels/$L" >/dev/null 2>&1 || true
+              for L in sam-approve qa-passed; do
+                remove_gate_label "$L"
               done
             fi
 
@@ -112,10 +125,33 @@ jobs:
 
             # Gates: samwise's review and Phil's Playwright QA must both be recorded on the PR.
             PR=$(gh api "repos/$REPO/pulls/$N")
-            HAS_SAMWISE=$(jq -r '[.labels[].name] | index("samwise-approved") != null' <<<"$PR")
+            HAS_SAMWISE=$(jq -r '[.labels[].name] | index("sam-approve") != null' <<<"$PR")
             HAS_QA=$(jq -r '[.labels[].name] | index("qa-passed") != null' <<<"$PR")
             if [ "$HAS_SAMWISE" != "true" ] || [ "$HAS_QA" != "true" ]; then
-              echo "Waiting for gates (samwise-approved=$HAS_SAMWISE qa-passed=$HAS_QA). Not merging, not advancing the queue."
+              echo "Waiting for gates (sam-approve=$HAS_SAMWISE qa-passed=$HAS_QA). Not merging, not advancing the queue."
+              echo "::endgroup::"; continue
+            fi
+
+            # Each gate label must have been last added AFTER the current head was pushed.
+            # Push time: earliest check suite of the head SHA, or a later committed / head_ref_force_pushed event for it.
+            PUSHED=$(gh api --paginate "repos/$REPO/commits/$SHA/check-suites?per_page=100" \
+              --jq '.check_suites[].created_at' | jq -R -s '[split("\n")[] | select(. != "")] | min // ""' | jq -r .)
+            TIMELINE=$(gh api --paginate "repos/$REPO/issues/$N/timeline?per_page=100" \
+              --jq '.[] | {event, created_at, sha, commit_id, label: (.label.name // null), cdate: (.committer.date // null)}' | jq -s .)
+            PUSHED=$(jq -r -n --arg p "$PUSHED" --arg sha "$SHA" --argjson t "$TIMELINE" '
+              ([$t[] | select(.event == "committed" and .sha == $sha) | .cdate]
+               + [$t[] | select(.event == "head_ref_force_pushed" and .commit_id == $sha) | .created_at]
+               + [$p | select(. != "")]) | map(select(. != null)) | max // ""')
+            STALE=""
+            for L in sam-approve qa-passed; do
+              AT=$(jq -r --arg l "$L" '[.[] | select(.event == "labeled" and .label == $l) | .created_at] | max // ""' <<<"$TIMELINE")
+              if [ -z "$PUSHED" ] || [ -z "$AT" ] || [[ ! "$AT" > "$PUSHED" ]]; then
+                STALE="$STALE $L"
+                remove_gate_label "$L"
+              fi
+            done
+            if [ -n "$STALE" ]; then
+              echo "Stale gate label(s) added before head $SHA was pushed (pushed=$PUSHED):$STALE. Removed; not merging, not advancing the queue."
               echo "::endgroup::"; continue
             fi
 
