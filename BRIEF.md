@@ -8,7 +8,7 @@ One-page bilingual (English and French) freelance portfolio for Clément Geyer, 
 
 ## Stack
 
-Next.js 15 (`^15.5.0`, App Router, `output: "export"`, `trailingSlash: true`, `images: { unoptimized: true }`, `experimental.globalNotFound: true`), React 19, TypeScript 5, ESLint 9 (`eslint-config-next`), plain CSS (`src/styles/tokens.css`, `globals.css`), self-hosted fonts via `next/font/local`, Node.js 22 (`.nvmrc`), hosted on Vercel (`npm run build`, output `out`, `NEXT_PUBLIC_SITE_URL` defaulting to `https://clementgeyer.com`).
+Next.js 16 (target; App Router, `output: "export"`, `trailingSlash: true`, `images: { unoptimized: true }`, `experimental.globalNotFound: true`), React 19, TypeScript 5, ESLint 10 with flat config (`eslint-config-next`; `package.json` still has ESLint 9 until that upgrade merges), plain CSS (`src/styles/tokens.css`, `globals.css`), self-hosted fonts via `next/font/local`, Node.js 22 (`.nvmrc`), hosted on Vercel (`npm run build`, output `out`, `NEXT_PUBLIC_SITE_URL` defaulting to `https://clementgeyer.com`). Clément decided on 2027-01-01 to upgrade from Next.js 15 to Next.js 16, then from ESLint 9 to ESLint 10, in two separate changes.
 
 ## Current priorities, in order
 
