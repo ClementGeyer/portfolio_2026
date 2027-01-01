@@ -13,6 +13,8 @@ const config = [
     // EN and FR are separate root layouts, so language links must be full page loads (plain <a>).
     rules: { "@next/next/no-html-link-for-pages": "off" },
   },
+  { linterOptions: { reportUnusedDisableDirectives: "error" } },
+
 ];
 
 export default config;
