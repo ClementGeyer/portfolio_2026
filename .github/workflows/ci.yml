@@ -14,6 +14,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Check PR size
+        if: github.event_name == 'pull_request' && github.base_ref == 'debug' && !contains(github.event.pull_request.labels.*.name, 'size-ok')
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ github.event.pull_request.base.sha }}"
+          bash .github/scripts/check-pr-size.sh "${{ github.event.pull_request.base.sha }}" HEAD 800
+
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
