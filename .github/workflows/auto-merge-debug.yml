@@ -4,6 +4,12 @@ on:
   pull_request:
     branches: [debug]
     types: [opened, synchronize, ready_for_review, reopened, labeled, unlabeled]
+  # Fork PRs get a read-only GITHUB_TOKEN on pull_request, so their gate labels are
+  # cleared here instead. This event runs the default branch's copy of this file,
+  # with a write token, and never checks out or runs code from the PR.
+  pull_request_target:
+    branches: [debug]
+    types: [synchronize]
   check_suite:
     types: [completed]
   status:
@@ -30,7 +36,7 @@ concurrency:
 jobs:
   auto-merge:
     name: auto-merge
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.event_name != 'pull_request' && github.event_name != 'pull_request_target') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     steps:
       - name: Merge when every check on the head SHA is green
@@ -69,6 +75,15 @@ jobs:
             echo "::group::PR #$N"
             PR=$(gh api "repos/$REPO/pulls/$N")
 
+            # A new push invalidates the review and QA gates recorded on the previous head,
+            # on every PR into debug: any branch, any author, drafts included, before eligibility.
+            if [ "$EVENT_ACTION" = "synchronize" ] && [ "$(jq -r .base.ref <<<"$PR")" = "debug" ]; then
+              for L in sam-approve qa-passed; do
+                remove_gate_label "$L"
+              done
+              echo "Push to PR #$N: cleared gate labels sam-approve and qa-passed (if present)."
+            fi
+
             # Gate: only open, non-draft claude/* PRs from this repo into debug.
             OK=$(jq -r --arg repo "$REPO" '
               .state == "open" and .draft == false
@@ -77,13 +92,6 @@ jobs:
               and .head.repo.full_name == $repo' <<<"$PR")
             if [ "$OK" != "true" ]; then
               echo "Not eligible, skipping."; echo "::endgroup::"; continue
-            fi
-
-            # A new push invalidates the review and QA gates recorded on the previous head.
-            if [ "$EVENT_ACTION" = "synchronize" ]; then
-              for L in sam-approve qa-passed; do
-                remove_gate_label "$L"
-              done
             fi
 
             SHA=$(jq -r .head.sha <<<"$PR")
@@ -177,4 +185,35 @@ jobs:
             sleep 15 # let GitHub close the linked issue
             gh workflow run next-issue.yml --repo "$REPO" --ref debug || true
             echo "::endgroup::"
+          done
+
+  # Fork PRs into debug: clear gate labels on every push. Runs only for pull_request_target
+  # from a fork (same-repo PRs are handled by auto-merge above). No checkout, no PR code:
+  # only GitHub API calls with the PR number from the event.
+  clear-fork-gate-labels:
+    name: clear-fork-gate-labels
+    if: github.event_name == 'pull_request_target' && github.event.action == 'synchronize' && github.event.pull_request.base.ref == 'debug' && github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Remove sam-approve and qa-passed from the fork PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          N: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          # A missing label (404) is fine; any other failure stops the job.
+          for L in sam-approve qa-passed; do
+            if out=$(gh api -X DELETE "repos/$REPO/issues/$N/labels/$L" 2>&1 >/dev/null); then
+              echo "Removed $L from fork PR #$N."
+              continue
+            fi
+            if grep -q "HTTP 404" <<<"$out"; then
+              echo "$L not present on fork PR #$N."
+              continue
+            fi
+            echo "::error::Could not remove label $L from PR #$N: $out"
+            exit 1
           done
