@@ -3,7 +3,7 @@ name: Auto-merge Claude PRs into debug
 on:
   pull_request:
     branches: [debug]
-    types: [opened, synchronize, ready_for_review, reopened]
+    types: [opened, synchronize, ready_for_review, reopened, labeled, unlabeled]
   check_suite:
     types: [completed]
   status:
@@ -19,6 +19,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write # removes the gate labels from a PR after a new push
   checks: read
   statuses: read
   actions: write # starts the next issue after a merge
@@ -40,6 +41,7 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
           EVENT_SHA: ${{ github.event.check_suite.head_sha || github.event.workflow_run.head_sha || github.event.sha }}
           SELF_CHECK: auto-merge
+          EVENT_ACTION: ${{ github.event.action }}
         run: |
           set -euo pipefail
 
@@ -62,6 +64,13 @@ jobs:
               and .head.repo.full_name == $repo' <<<"$PR")
             if [ "$OK" != "true" ]; then
               echo "Not eligible, skipping."; echo "::endgroup::"; continue
+            fi
+
+            # A new push invalidates the review and QA gates recorded on the previous head.
+            if [ "$EVENT_ACTION" = "synchronize" ]; then
+              for L in samwise-approved qa-passed; do
+                gh api -X DELETE "repos/$REPO/issues/$N/labels/$L" >/dev/null 2>&1 || true
+              done
             fi
 
             SHA=$(jq -r .head.sha <<<"$PR")
@@ -98,6 +107,15 @@ jobs:
             if [ "$BAD" != "0" ] || [ "$THREADS" != "0" ]; then
               echo "Not merging (failed checks=$BAD, open review comments=$THREADS)."
               gh workflow run next-issue.yml --repo "$REPO" --ref debug || true
+              echo "::endgroup::"; continue
+            fi
+
+            # Gates: samwise's review and Phil's Playwright QA must both be recorded on the PR.
+            PR=$(gh api "repos/$REPO/pulls/$N")
+            HAS_SAMWISE=$(jq -r '[.labels[].name] | index("samwise-approved") != null' <<<"$PR")
+            HAS_QA=$(jq -r '[.labels[].name] | index("qa-passed") != null' <<<"$PR")
+            if [ "$HAS_SAMWISE" != "true" ] || [ "$HAS_QA" != "true" ]; then
+              echo "Waiting for gates (samwise-approved=$HAS_SAMWISE qa-passed=$HAS_QA). Not merging, not advancing the queue."
               echo "::endgroup::"; continue
             fi
 
